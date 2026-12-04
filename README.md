@@ -1,0 +1,1 @@
+# rikypee-auto-random-editor
