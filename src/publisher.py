@@ -270,6 +270,7 @@ def publish_youtube(post: dict, video: Path) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--print-hashes", action="store_true")
     args = parser.parse_args()
 
     repo = os.environ.get("GITHUB_REPOSITORY", "")
@@ -277,6 +278,13 @@ def main() -> int:
         raise RuntimeError("GITHUB_REPOSITORY is required.")
     queue = read_json(QUEUE_PATH, {"posts": []})
     state = read_json(STATE_PATH, {"posts": {}})
+    if args.print_hashes:
+        with tempfile.TemporaryDirectory(prefix="rikypee-hash-") as temp:
+            for item in queue.get("posts", []):
+                video = download_release_asset(item, repo, Path(temp))
+                print(f"HASH {item['id']} {sha256(video)}")
+        return 0
+
     posts = due_posts(queue, datetime.now(timezone.utc))
 
     if not posts:
