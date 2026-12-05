@@ -10,11 +10,11 @@ The current editor in `src/editor.py` renders a 30-minute, 1920x1080 landscape v
 
 1. Upload the final MP4 as an asset in a GitHub Release.
 2. Review the exact MP4, caption, title, hashtags, and target platforms.
-3. Calculate its SHA-256 checksum locally.
-4. Add a post object to `publisher/queue.json` with `approval_status: "pending"`.
-5. After review, set `approval_status` to `"approved"` and copy the reviewed file checksum into `approved_sha256`.
+3. Add a post object to `publisher/queue.json` with `approval_status: "pending"` and an empty `approved_sha256`.
+4. Open **Actions → Publish Approved Social Videos → Run workflow**, select `prepare_review`, and copy the SHA-256 value printed in the run log.
+5. Review the exact MP4, title, caption, hashtags, and destinations. Then set `approval_status` to `"approved"` and paste the matching checksum into `approved_sha256`.
 6. Set `scheduled_at` to an ISO-8601 timestamp with an explicit offset, for example `2026-12-10T19:30:00+07:00`.
-7. Commit the queue change. The scheduled workflow checks every five minutes and publishes approved, due posts.
+7. Commit the queue change. The scheduled workflow checks every five minutes and publishes approved, due posts. Use `dry_run` first to validate without uploading.
 8. Check `publisher/state.json` and the Actions run log for each platform result.
 
 Changing the video after review invalidates approval because the checksum no longer matches.
