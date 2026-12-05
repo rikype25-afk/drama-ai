@@ -5,11 +5,15 @@ on:
     - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
-      dry_run:
-        description: "Validate due posts without publishing"
+      mode:
+        description: "prepare_review prints SHA-256 checksums; dry_run validates; publish uploads"
         required: true
-        default: true
-        type: boolean
+        default: prepare_review
+        type: choice
+        options:
+          - prepare_review
+          - dry_run
+          - publish
 
 permissions:
   contents: write
@@ -47,12 +51,14 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           META_GRAPH_VERSION: v27.0
-          DRY_RUN_INPUT: ${{ inputs.dry_run }}
+          MODE_INPUT: ${{ inputs.mode }}
         run: |
-          if [ "$DRY_RUN_INPUT" = "true" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$MODE_INPUT" = "publish" ]; then
+            python src/publisher.py
+          elif [ "$MODE_INPUT" = "dry_run" ]; then
             python src/publisher.py --dry-run
           else
-            python src/publisher.py
+            python src/publisher.py --print-hashes
           fi
 
       - name: Save publication state
