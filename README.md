@@ -72,3 +72,15 @@ The manual **DRAMA-AI Scene Batch Preflight — Local Runner** workflow runs the
 The [Android Production Workspace guide](docs/ANDROID-PRODUCTION-WORKSPACE.md) explains how to create an episode package from an Android phone using **Actions → DRAMA-AI Android Workspace Builder**. The workflow creates a downloadable ZIP containing draft metadata and folders for script, characters, storyboard, continuity, scene jobs, assets and reviews.
 
 The [workspace generator](scripts/create_episode_workspace.py) is metadata-only. It does not generate AI images/video, invoke external APIs, or require a self-hosted GPU runner. All generated package statuses start as DRAFT/PENDING and must pass the existing approval and validation process.
+
+## Character Reference Manager
+
+The [Character Reference Manager guide](docs/CHARACTER-REFERENCE-MANAGER.md) defines immutable character IDs, versioned Character Bibles, canonical visual reference views, provenance and approval rules. Use [the Character Bible JSON template](config/templates/character-bible.example.json) for new characters.
+
+Run the [character library validator](scripts/validate_character_library.py) with Python 3:
+
+```bash
+python3 scripts/validate_character_library.py --characters-dir assets/characters --package-root .
+```
+
+The manual **DRAMA-AI Character Library Preflight** workflow checks committed character metadata and reference files on a GitHub-hosted runner. It does not generate images or guarantee visual consistency. The Android workspace builder now includes a draft `CHAR-001/bible.json` scaffold and an empty references folder.
