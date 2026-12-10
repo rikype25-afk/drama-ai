@@ -1,0 +1,81 @@
+{
+  "character_id": "CHAR-001",
+  "name": "Siwan",
+  "bible_version": "0.3.0",
+  "status": "DRAFT",
+  "story_ids": [],
+  "updated_at": "2026-12-10",
+  "narrative": {
+    "role": "TBD",
+    "age_range": "26–35 years; target visual presentation approximately 30",
+    "pronouns": "he/him",
+    "personality": ["warm", "mature", "romantic — visual aura direction only; story personality remains pending"],
+    "motivation": "TBD",
+    "fear_or_vulnerability": "TBD",
+    "character_arc": "TBD",
+    "relationships": []
+  },
+  "physical_identity": {
+    "face": {
+      "shape": "Oval face with a defined, moderately masculine jaw; East Asian China–Korea-inspired visual direction",
+      "jaw": "Defined, moderately broad, natural proportions",
+      "eyebrows": "Dark, moderately thick, mostly straight",
+      "eyes": "Dark brown, almond-shaped",
+      "nose": "Proportionate with a straight bridge",
+      "mouth": "Medium natural lips",
+      "distinguishing_marks": []
+    },
+    "skin_tone": "Light-medium beige with a warm-neutral undertone; natural realistic skin texture",
+    "hair": {
+      "color": "Natural black",
+      "length": "Short to medium",
+      "texture": "Slightly wavy, natural volume",
+      "hairline": "Natural",
+      "style": "Two-block textured hairstyle with neat sides and softly textured volume on top"
+    },
+    "body": {
+      "height_or_range": "TBD; earlier 172–180 cm concept is unconfirmed and not canon",
+      "build": "Lean athletic",
+      "proportions": "Realistic adult human proportions; balanced shoulders and limbs",
+      "posture": "Upright and relaxed"
+    }
+  },
+  "wardrobe": [
+    {
+      "item_id": "SIWAN-BASE-01",
+      "description": "Charcoal casual jacket or overshirt over a plain warm-ivory shirt, dark charcoal trousers, and simple black shoes",
+      "color_material": "Charcoal, warm ivory, dark charcoal, black; material details TBD",
+      "allowed_variation": "Only scene-approved variations; preserve silhouette and palette unless the episode wardrobe specifies otherwise",
+      "continuity_rule": "Use this as the base outfit in neutral character references; do not add logos or unapproved accessories"
+    }
+  ],
+  "voice": null,
+  "continuity": {
+    "invariants": [
+      "Preserve the same facial structure, oval outline, and defined jaw across shots.",
+      "Preserve dark brown almond-shaped eyes, eyebrow shape, nose proportions, and mouth proportions.",
+      "Preserve light-medium beige warm-neutral skin tone while allowing physically plausible lighting variation.",
+      "Preserve natural black, slightly wavy two-block textured hairstyle and hairline.",
+      "Preserve realistic adult human anatomy and lean-athletic body proportions.",
+      "Preserve the approved scene wardrobe; no unapproved accessories, scars, facial hair, or permanent marks.",
+      "Expression and lighting may change but must not redefine facial identity.",
+      "China–Korea-inspired is a visual direction only; do not infer nationality, ethnicity, language, or biography."
+    ],
+    "human_review_required": true,
+    "identity_guarantee": false,
+    "approved_by": null,
+    "approved_at": null
+  },
+  "references": [
+    {
+      "reference_id": "SIWAN-REF-001",
+      "view": "Master character reference collage: front, three-quarter, profile, full-body front/back, and expression variations",
+      "asset_path": "references/siwan-master-character-reference-v0.3.0.png",
+      "version": "0.3.0",
+      "approval": "PENDING",
+      "provenance": "AI-generated original visual candidate created for DRAMA-AI Siwan; human review pending",
+      "license": "Pending project rights and usage review",
+      "sha256": "43dcd1dd08504cab9c2ec69895c6e961b54dfaff8927e99685768802ccb6c9d3"
+    }
+  ]
+}
