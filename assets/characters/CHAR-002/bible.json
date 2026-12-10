@@ -1,0 +1,101 @@
+{
+  "character_id": "CHAR-002",
+  "name": "Han Seo-yun",
+  "korean_name": "한서윤",
+  "bible_version": "1.0.0",
+  "status": "DRAFT",
+  "story_ids": [
+    "THE-SILENT-PATIENT"
+  ],
+  "updated_at": "2026-12-10",
+  "narrative": {
+    "role": "Investigative journalist",
+    "age": 28,
+    "pronouns": "she/her",
+    "personality": [
+      "intelligent",
+      "brave",
+      "critical",
+      "independent",
+      "empathetic",
+      "difficult to trust others",
+      "has a hidden soft side"
+    ],
+    "motivation": "Seek the truth behind the missing Unknown Patient and the secrets connected to Siwan's past; exact personal motivation TBD",
+    "fear_or_vulnerability": "TBD",
+    "character_arc": "TBD",
+    "relationships": [
+      {
+        "character_id": "CHAR-001",
+        "name": "Siwan",
+        "relationship": "The psychiatrist she approaches while investigating the missing Unknown Patient; their trust and slow-burn romantic connection develop through the investigation."
+      }
+    ]
+  },
+  "physical_identity": {
+    "face": {
+      "shape": "Oval face with natural feminine features",
+      "eyes": "Expressive, sharp dark-brown eyes",
+      "nose": "Natural proportionate features",
+      "mouth": "Natural proportions",
+      "distinguishing_marks": []
+    },
+    "skin_tone": "Fair natural skin with a warm undertone",
+    "hair": {
+      "color": "Dark brown-black",
+      "length": "Long",
+      "texture": "Soft natural waves",
+      "style": "Long, softly wavy hair; preserve the approved silhouette and hairline"
+    },
+    "body": {
+      "height_or_range": "TBD; 167 cm appears on the generated poster but has not been approved as canon",
+      "build": "TBD",
+      "proportions": "Realistic adult human proportions",
+      "posture": "Confident, composed, observant"
+    }
+  },
+  "wardrobe": [
+    {
+      "item_id": "SEOYUN-BASE-01",
+      "description": "Modern dark professional blazer over a simple understated top, tailored trousers, and practical elegant shoes",
+      "color_material": "Navy, charcoal, black, and muted neutral tones",
+      "allowed_variation": "Scene-approved professional journalist outfits; preserve the established elegant, practical silhouette",
+      "continuity_rule": "No medical coat or hospital uniform. Seo-yun is an investigative journalist, not a healthcare professional."
+    }
+  ],
+  "props": [
+    "Press ID",
+    "Camera",
+    "Work bag"
+  ],
+  "voice": null,
+  "continuity": {
+    "invariants": [
+      "Preserve the same oval face and natural feminine facial structure.",
+      "Preserve expressive dark-brown eyes and their shape.",
+      "Preserve long dark brown-black softly wavy hair and consistent hairline.",
+      "Preserve fair natural skin with a warm undertone and realistic skin texture.",
+      "Preserve realistic adult human anatomy and proportions.",
+      "Use professional modern journalist wardrobe; do not dress her as a doctor or hospital employee.",
+      "Press ID, camera, and work bag may appear when appropriate to the scene.",
+      "Expression, pose, and lighting may change but must not redefine facial identity."
+    ],
+    "human_review_required": true,
+    "identity_guarantee": false,
+    "approved_by": "User",
+    "approved_at": "2026-12-10"
+  },
+  "references": [
+    {
+      "reference_id": "SEOYUN-REF-001",
+      "view": "Master character reference collage: portrait, expression studies, full-body front/profile/back, professional journalist wardrobe and props",
+      "asset_path": "han-seo-yun-master-character-reference-v1.0.0.png",
+      "version": "1.0.0",
+      "approval": "APPROVED",
+      "provenance": "AI-generated original visual candidate created for DRAMA-AI; visual design approved by the user on 2026-12-10",
+      "license": "Original project-generated visual; visual approval recorded 2026-12-10",
+      "file_status": "PENDING_REPOSITORY_UPLOAD",
+      "sha256": null
+    }
+  ]
+}
