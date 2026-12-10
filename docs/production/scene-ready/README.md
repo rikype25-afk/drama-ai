@@ -18,3 +18,8 @@ These profiles translate approved character identity and acting decisions into r
 ## Not yet production-ready
 
 These profiles do not replace an approved episode script, storyboard, series-continuity state, scene-job batch, or local generation backend. No generated shot is approved by the existence of these documents.
+
+## Consistency testing
+
+- [Scene consistency test plan](SCENE-CONSISTENCY-TEST-PLAN-v1.0.0.md) — five-case visual continuity protocol; execution not yet run.
+- [Character consistency test workspace](consistency-workspace/README.md) — pinned test matrix and reserved output/review locations.
