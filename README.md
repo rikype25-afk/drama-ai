@@ -38,3 +38,7 @@ Local inference avoids external AI API calls, but requires a capable computer, s
 The approved creative profile and human approval gates are documented in [docs/PRODUCTION-BLUEPRINT.md](docs/PRODUCTION-BLUEPRINT.md). Machine-readable settings are in [config/production-profile.json](config/production-profile.json).
 
 The selected direction is multi-genre, Indonesian, photorealistic cinematic and semi-automated. Script, character bible, storyboard, scene review and final export require human approval. Local AI generation remains pending hardware qualification and model installation.
+
+## Script and storyboard system
+
+The reusable [script/storyboard workflow](docs/SCRIPT-STORYBOARD-SYSTEM.md), [episode script template](docs/templates/EPISODE-SCRIPT-TEMPLATE.md), [episode manifest schema](config/schemas/episode-manifest.schema.json), and [storyboard schema](config/schemas/storyboard.schema.json) define recurring-series continuity and human approval gates. Episodes pin exact approved character bible versions; continuity changes must be proposed and approved.
