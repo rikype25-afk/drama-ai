@@ -1,7 +1,7 @@
 {
   "character_id": "CHAR-001",
   "name": "Siwan",
-  "bible_version": "0.3.0",
+  "bible_version": "0.4.0",
   "status": "APPROVED",
   "story_ids": [
     "THE-SILENT-PATIENT"
@@ -75,7 +75,13 @@
       "continuity_rule": "Use this as the base outfit in neutral character references; do not add logos or unapproved accessories"
     }
   ],
-  "voice": null,
+  "voice": {
+    "locale": "Bahasa Indonesia (Indonesia)",
+    "pitch_texture": "Suara pria dewasa; nada rendah/dalam, hangat, matang, dan beresonansi lembut.",
+    "accent": "Bahasa Indonesia natural dan jelas; aksen regional spesifik belum ditetapkan.",
+    "pace": "Tempo sedang dan terukur; perlambat secara halus pada momen emosional. Artikulasi tenang, tidak tergesa-gesa.",
+    "provenance": "Profil suara disetujui pengguna pada 2026-12-10; pilihan 1A. Profil suara produksi, terpisah dari identitas visual."
+  },
   "continuity": {
     "invariants": [
       "Preserve the same facial structure, oval outline, and defined jaw across shots.",
