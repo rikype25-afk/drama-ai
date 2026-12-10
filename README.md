@@ -54,3 +54,15 @@ python scripts/validate_episode_package.py --manifest episode-manifest.json --st
 ```
 
 The manual **DRAMA-AI Episode Preflight — Local Runner** workflow expects those three JSON files and a `characters/` directory inside `~/drama-ai-assets/<asset_folder>/`. The validator is metadata preflight only; visual identity still requires human review.
+
+## Scene production engine
+
+The [scene production engine guide](docs/SCENE-PRODUCTION-ENGINE.md) defines storyboard-to-shot jobs, asset provenance, local backend adapters and human review gates. The [scene job schema](config/schemas/scene-job.schema.json) and [batch schema](config/schemas/scene-job-batch.schema.json) define the machine-readable contract. The [scene batch validator](scripts/validate_scene_batch.py) checks storyboard coverage, pinned revisions, job metadata and local reference files.
+
+Run locally with Python 3:
+
+```bash
+python scripts/validate_scene_batch.py --batch scene-jobs/scene-jobs.json --package-root . --manifest episode-manifest.json --storyboard storyboard.json --continuity series-continuity.json
+```
+
+The manual **DRAMA-AI Scene Batch Preflight — Local Runner** workflow runs the same checks on the self-hosted runner. This is package validation, not AI scene generation. No generative backend is installed or enabled in this branch yet.
