@@ -96,3 +96,21 @@ python3 scripts/validate_visual_qc.py --report reviews/visual-qc-report.json --p
 ```
 
 The manual **DRAMA-AI Visual QC Preflight** workflow runs this metadata and asset-integrity check on the self-hosted runner. The **DRAMA-AI Visual QC Validator Tests** workflow runs Python syntax checks, JSON parsing and smoke tests on a GitHub-hosted runner. It does not perform AI face matching or automated visual similarity. Human comparison against canonical references remains mandatory until a licensed local vision model is explicitly installed and tested.
+
+## Character Identity Lock
+
+The [Character Identity Lock guide](docs/CHARACTER-IDENTITY-LOCK.md) defines version-specific identity fingerprints for approved Character Bibles. Use [the lock utility](scripts/character_identity_lock.py) to create a lock once per approved Bible version and verify that locked physical identity fields, wardrobe, continuity invariants and canonical reference assets have not drifted.
+
+Create a lock only after human approval and verified reference checksums:
+
+```bash
+python3 scripts/character_identity_lock.py --create --bible assets/characters/CHAR-001/bible.json --package-root . --lock assets/characters/CHAR-001/identity-locks/0.1.0.json
+```
+
+Verify before production:
+
+```bash
+python3 scripts/character_identity_lock.py --verify --bible assets/characters/CHAR-001/bible.json --package-root . --lock assets/characters/CHAR-001/identity-locks/0.1.0.json
+```
+
+The **DRAMA-AI Identity Lock Tests** workflow runs smoke tests on a GitHub-hosted runner. A lock is a tamper-evident integrity record, not a digital signature or automatic face-matching system. Changes require a newly approved Bible version and a new lock; existing version locks are never overwritten by the utility.
