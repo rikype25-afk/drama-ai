@@ -32,3 +32,9 @@ This branch adds the local-runner architecture, configuration, preflight diagnos
 
 ## No-API and cost boundaries
 Local inference avoids external AI API calls, but requires a capable computer, storage, electricity and model downloads. GitHub Actions hosted runners are not used for local model inference. GitHub quotas and artifact limits still apply. Model licenses and hardware compatibility must be verified before installation.
+
+## Production blueprint
+
+The approved creative profile and human approval gates are documented in [docs/PRODUCTION-BLUEPRINT.md](docs/PRODUCTION-BLUEPRINT.md). Machine-readable settings are in [config/production-profile.json](config/production-profile.json).
+
+The selected direction is multi-genre, Indonesian, photorealistic cinematic and semi-automated. Script, character bible, storyboard, scene review and final export require human approval. Local AI generation remains pending hardware qualification and model installation.
