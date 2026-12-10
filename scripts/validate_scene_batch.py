@@ -93,6 +93,16 @@ def main() -> int:
             errors.append(f"{sid}: continuity revision mismatch.")
         if shot.get("review_status") != "APPROVED":
             errors.append(f"{sid}: storyboard shot is not approved.")
+        shot_characters = {
+            item.get("character_id"): item.get("bible_version")
+            for item in shot.get("characters", []) if isinstance(item, dict)
+        }
+        job_characters = {
+            item.get("character_id"): item.get("bible_version")
+            for item in job.get("characters", []) if isinstance(item, dict)
+        }
+        if shot_characters != job_characters:
+            errors.append(f"{sid}: scene job character IDs/versions do not exactly match storyboard.")
         if job.get("status") not in {"READY", "QUEUED", "RUNNING", "GENERATED", "REVIEW_REQUIRED", "APPROVED"}:
             errors.append(f"{sid}: invalid or blocked job status {job.get('status')}.")
         if job.get("review", {}).get("status") == "APPROVED" and (
