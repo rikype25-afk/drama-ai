@@ -1,8 +1,13 @@
 {
-  "studio_name": "RIKYPEE AI Drama Studio",
-  "version": "1.0.0",
+  "studio_name": "DRAMA-AI",
+  "version": "1.1.0",
   "visual_style": "photorealistic_cinematic",
-  "production_mode": "full_ai",
+  "production_mode": "free_ai_story_reference_guided_images_ffmpeg_motion",
+  "infrastructure": "github_actions",
+  "quality_priority": "character_consistency",
+  "provider_policy": "free_only",
+  "paid_fallback": false,
+  "auto_upgrade": false,
   "aspect_ratio": "9:16",
   "width": 1080,
   "height": 1920,
@@ -15,10 +20,24 @@
   "video_codec": "libx264",
   "audio_codec": "aac",
   "language": "id-ID",
+  "character_consistency": {
+    "reference_portrait_required": true,
+    "img2img_reference_for_each_scene": true,
+    "fixed_seed_strategy": true,
+    "human_review_required": true,
+    "identity_guarantee": false
+  },
+  "limitations": {
+    "generative_video": false,
+    "automatic_indonesian_tts": false,
+    "lip_sync": false,
+    "motion_method": "ffmpeg_ken_burns_from_scene_images"
+  },
   "quality_control": {
     "require_scene_video": true,
     "require_duration_range": true,
     "require_vertical_output": true,
-    "check_audio_sync": true
+    "check_audio_sync": true,
+    "block_paid_provider_ids": true
   }
 }
