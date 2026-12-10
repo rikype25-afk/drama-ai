@@ -1,0 +1,119 @@
+{
+  "workspace_version": "1.0.0",
+  "story_id": "THE-SILENT-PATIENT",
+  "status": "NOT_RUN",
+  "language": "Bahasa Indonesia",
+  "pinned_characters": [
+    {
+      "character_id": "CHAR-001",
+      "name": "Siwan",
+      "bible_version": "0.4.0",
+      "visual_identity_lock": "0.3.0",
+      "reference_id": "SIWAN-REF-001",
+      "master_reference": "assets/characters/CHAR-001/siwan-master-character-reference-v0.3.0.png"
+    },
+    {
+      "character_id": "CHAR-002",
+      "name": "Han Seo-yun",
+      "bible_version": "1.1.0",
+      "visual_identity_lock": "1.0.0",
+      "reference_id": "SEOYUN-REF-001",
+      "master_reference": "assets/characters/CHAR-002/han-seo-yun-master-character-reference-v1.0.0.png"
+    }
+  ],
+  "cases": [
+    {
+      "test_id": "SCT-001",
+      "title": "Siwan front close-up",
+      "characters": [
+        "CHAR-001"
+      ],
+      "framing": "close-up",
+      "condition": "neutral expression",
+      "status": "NOT_RUN",
+      "output_path": null,
+      "sha256": null,
+      "qc_decision": "PENDING"
+    },
+    {
+      "test_id": "SCT-002",
+      "title": "Seo-yun front close-up",
+      "characters": [
+        "CHAR-002"
+      ],
+      "framing": "close-up",
+      "condition": "neutral expression",
+      "status": "NOT_RUN",
+      "output_path": null,
+      "sha256": null,
+      "qc_decision": "PENDING"
+    },
+    {
+      "test_id": "SCT-003",
+      "title": "Two-character medium shot",
+      "characters": [
+        "CHAR-001",
+        "CHAR-002"
+      ],
+      "framing": "medium two-shot",
+      "condition": "standing, neutral expressions",
+      "status": "NOT_RUN",
+      "output_path": null,
+      "sha256": null,
+      "qc_decision": "PENDING"
+    },
+    {
+      "test_id": "SCT-004",
+      "title": "Three-quarter view and restrained expressions",
+      "characters": [
+        "CHAR-001",
+        "CHAR-002"
+      ],
+      "framing": "three-quarter",
+      "condition": "restrained emotional expressions; identity must remain stable",
+      "status": "NOT_RUN",
+      "output_path": null,
+      "sha256": null,
+      "qc_decision": "PENDING"
+    },
+    {
+      "test_id": "SCT-005",
+      "title": "Full-body reference",
+      "characters": [
+        "CHAR-001",
+        "CHAR-002"
+      ],
+      "framing": "full-body",
+      "condition": "front or slight three-quarter; approved base wardrobe",
+      "status": "NOT_RUN",
+      "output_path": null,
+      "sha256": null,
+      "qc_decision": "PENDING"
+    }
+  ],
+  "review_checks": [
+    "face_identity",
+    "hair",
+    "skin_tone",
+    "body_proportions",
+    "wardrobe",
+    "accessories_props",
+    "age_presentation",
+    "anatomy_artifacts",
+    "framing_focus",
+    "lighting_environment",
+    "shot_to_shot_continuity"
+  ],
+  "execution_policy": {
+    "no_generated_outputs_claimed": true,
+    "no_automatic_face_similarity_model_available": true,
+    "human_visual_review_required": true,
+    "never_modify_existing_identity_lock_fingerprints": true,
+    "episode_storyboard_approval_not_replaced": true
+  },
+  "result_summary": {
+    "passed": 0,
+    "failed": 0,
+    "pending": 5
+  }
+}
