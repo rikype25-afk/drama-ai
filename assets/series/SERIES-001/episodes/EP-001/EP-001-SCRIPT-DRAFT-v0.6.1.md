@@ -1,0 +1,165 @@
+# THE SILENT PATIENT — EPISODE 001 SCRIPT DRAFT
+
+## Metadata episode
+- **Series ID:** SERIES-001
+- **Episode ID:** EP-001
+- **Judul:** DIA MASIH HIDUP
+- **Versi:** 0.6.1
+- **Status:** DRAFT — BELUM DISETUJUI
+- **Bahasa:** Bahasa Indonesia (id-ID)
+- **Target durasi:** 75 detik (usulan)
+- **Continuity basis:** SERIES-001 continuity revision 0.1.0 (DRAFT)
+- **Character pin:** CHAR-001 / Siwan / Bible v0.4.0
+- **Fokus:** Siwan saja
+
+## Logline
+Seorang psikiater yang tampak tenang terus dibayangi kalimat terakhir sahabatnya—sebuah peringatan yang mempertanyakan apa yang sebenarnya terjadi kepada seseorang yang diyakini telah meninggal.
+
+## Janji emosional
+Membangun ketegangan psikologis melalui kontras antara ketenangan profesional Siwan dan ingatan yang belum selesai. Episode membuka misteri, bukan menjawabnya.
+
+## Pemeran
+| Character ID | Nama | Bible | Peran |
+|---|---|---|---|
+| CHAR-001 | Siwan | 0.4.0 | Tokoh fokus |
+
+Tidak ada karakter lain yang perlu terlihat atau berbicara dalam draft ini.
+
+## Keadaan dunia cerita
+- **Waktu cerita:** Belum ditetapkan; adegan masa kini.
+- **Lokasi:** Klinik / ruang praktik Siwan, desain modern minimalis. Nama dan alamat tidak ditetapkan.
+- **Callback wajib:** Kalimat terakhir sahabat Siwan sebelum kecelakaan tujuh tahun lalu: “Dia masih hidup, Siwan.”
+- **Batas pengetahuan:** Identitas sahabat, pria ketiga, dan pasien tak dikenal tidak diungkap.
+- **Perubahan canon:** Tidak ada yang diusulkan.
+
+## Beat outline
+| Beat | Waktu | Fungsi |
+|---|---:|---|
+| Hook | 0–5 dtk | Reaksi Siwan dan ingatan suara sahabatnya. |
+| Setup | 5–20 dtk | Memperkenalkan Siwan dan ruang praktik. |
+| Escalation | 20–45 dtk | Memperlihatkan gangguan emosional yang tertahan. |
+| Turning point | 45–62 dtk | Perhatian Siwan tertuju pada petunjuk yang belum diidentifikasi. |
+| Cliffhanger | 62–75 dtk | Petunjuk tampak sebagian; potong sebelum terungkap. |
+
+## Naskah
+
+### SCENE-01 — INT. KLINIK / RUANG PRAKTIK SIWAN — WAKTU BELUM DITETAPKAN
+**Durasi:** 5 detik  
+**Tujuan:** Hook emosional langsung.  
+**Karakter:** CHAR-001
+
+**Aksi visual:** Close-up Siwan. Saat kalimat itu terdengar, ia tampak benar-benar terguncang. Tatapannya terkunci dan melebar tipis, napasnya tersendat, rahangnya mengeras, lalu otot wajahnya menegang seolah ia kesulitan menerima kalimat tersebut. Matanya tampak berkaca-kaca, tetapi ia menahan diri agar tidak sampai menangis. Setelah jeda singkat, ia memaksa dirinya kembali terkendali. Reaksi kuat ini tetap intim dan realistis, bukan ledakan melodramatis. Tidak ada kilas balik visual yang memperlihatkan identitas sahabat.
+
+**SUARA INGATAN SAHABAT (samar, jauh, seperti ingatan lama):**  
+“Dia masih hidup, Siwan.”
+
+**Arahan audio hook:** Suara terasa jauh dan samar, seolah muncul dari ingatan lama Siwan. Ujung kalimat boleh sedikit melembut dan kehilangan ketegasan, tetapi seluruh kata harus tetap dapat dipahami. Hindari gema dramatis, bisikan horor, atau efek yang membuatnya terdengar seperti suara gaib. Suara tetap merupakan ingatan Siwan atas ucapan sahabatnya.
+
+**SFX:** Ambience ruang praktik masuk perlahan di bawah suara ingatan, lalu menjadi lapisan suara utama. Hindari bunyi kejutan atau efek tambahan yang belum disetujui.  
+**Musik:** Piano sinematik minimalis belum masuk dominan pada hook. Prioritaskan suara ingatan dan ambience; musik tidak boleh menutupi kalimat atau transisi audio.  
+**Transisi:** Suara ingatan tidak berhenti dengan jeda bersih; ambience ruang praktik perlahan mengambil alih dan menenggelamkannya. Peralihan harus terasa alami, seolah Siwan kembali tersadar pada ruang di sekelilingnya.
+
+### SCENE-02 — INT. RUANG PRAKTIK SIWAN — BERLANJUT
+**Durasi:** 15 detik  
+**Tujuan:** Menetapkan kontras antara profesionalitas dan beban pribadi.  
+**Karakter:** CHAR-001
+
+**Aksi visual:** Medium shot Siwan di ruang praktik modern minimalis. Ia berusaha kembali pada rutinitasnya. Gerakannya tertahan sesaat, lalu ia melanjutkan aktivitas tanpa penjelasan verbal.
+
+**Dialog:** Tidak ada.  
+**SFX:** Ambience ruang praktik tetap halus.  
+**Musik:** Piano lembut mulai hadir tipis setelah suara ingatan tertutup ambience. Gunakan nada jarang dan ruang hening yang cukup.  
+**Transisi:** Potong perlahan mengikuti perhatian Siwan.
+
+### SCENE-03 — INT. RUANG PRAKTIK SIWAN — BERLANJUT
+**Durasi:** 25 detik  
+**Tujuan:** Meningkatkan ketegangan tanpa menambah fakta masa lalu.  
+**Karakter:** CHAR-001
+
+**Aksi visual:** Close-up dan medium close-up bergantian. Dampak emosionalnya belum sepenuhnya hilang: tatapan Siwan masih berat, napasnya belum langsung stabil, dan gerakannya sempat kehilangan keluwesan. Ia menarik napas perlahan, menahan ekspresi yang hampir runtuh, lalu memaksa dirinya kembali memusatkan perhatian pada pekerjaan. Ketegangan terlihat jelas, tetapi ia tidak menangis atau mengucapkan apa pun. Tidak ada informasi baru tentang kecelakaan.
+
+**Dialog:** Tidak ada.  
+**SFX:** Ambience tetap minimal.  
+**Musik:** Piano minimalis berkembang perlahan dengan nada-nada tertahan dan nuansa misterius. Ketegangan meningkat secara bertahap, bukan melalui hentakan atau melodi sentimental yang berlebihan.  
+**Transisi:** Perhatian kamera mengikuti arah pandang Siwan.
+
+### SCENE-04 — INT. RUANG PRAKTIK SIWAN — BERLANJUT
+**Durasi:** 17 detik  
+**Tujuan:** Mengarahkan penonton menuju cliffhanger.  
+**Karakter:** CHAR-001
+
+**Aksi visual:** Siwan menghentikan aktivitasnya dan mengarahkan perhatian ke suatu bagian ruang di luar fokus utama kamera. Penonton belum diberi tahu apa yang menarik perhatiannya. Objek, lokasi persis, dan alasan Siwan melihat ke sana belum ditetapkan.
+
+**Dialog:** Tidak ada.  
+**SFX:** Efek suara tambahan belum ditetapkan.
+**Musik:** Intensitas atmosfer piano meningkat sedikit, tetap terkendali dan memberi ruang pada keheningan serta ekspresi Siwan.  
+**Transisi:** Potong ke detail visual yang terhalang.
+
+### SCENE-05 — INT. RUANG PRAKTIK SIWAN — BERLANJUT
+**Durasi:** 13 detik  
+**Tujuan:** Cliffhanger visual.  
+**Karakter:** CHAR-001 (dapat tetap di luar fokus gambar)
+
+**Aksi visual:** Kamera hanya menangkap sebagian kecil dari sebuah petunjuk yang belum diidentifikasi. Fokus dangkal, framing terhalang, dan durasi singkat mencegah penonton membaca bentuk utuh, tulisan, atau identitasnya. Potong ke hitam sebelum maknanya dapat dipahami.
+
+**Dialog:** Tidak ada.  
+**SFX:** Detail belum ditetapkan.  
+**Musik:** Pertahankan ketegangan piano secara minimal. Akhiri dengan nada yang belum terasa selesai, lalu potong bersama gambar ke hitam; jangan memberi resolusi musikal.  
+**Transisi:** Cut to black.
+
+## Arahan akting Siwan — pilihan pemilik proyek
+- **Gaya reaksi:** Intens dan terguncang, tetapi tetap tertahan.
+- **Ekspresi:** Perubahan wajah kuat dan mudah terbaca; tatapan terkunci, mata sedikit berkaca-kaca, rahang mengeras, dan otot wajah menegang.
+- **Pernapasan:** Napas tersendat sesaat, kemudian Siwan berusaha menatanya kembali.
+- **Bahasa tubuh:** Ada jeda nyata dan gangguan singkat pada keluwesan gerak; hindari gestur besar yang terasa dibuat-buat.
+- **Kontrol emosi:** Ia tampak hampir kehilangan kendali, tetapi berusaha keras menahan diri dan kembali profesional.
+- **Batas akting:** Jangan menjadikan reaksi ini sebagai tangisan atau teriakan. Intensitas datang dari ekspresi, napas, dan usaha menahan emosi.
+
+## Pemeriksaan durasi
+- Scene 01: 5 detik
+- Scene 02: 15 detik
+- Scene 03: 25 detik
+- Scene 04: 17 detik
+- Scene 05: 13 detik
+- **Total: 75 detik**
+
+Catatan: Durasi ini adalah alokasi kasar. Pengukuran akhir perlu dilakukan setelah timing suara, jeda, dan animatic ditetapkan.
+
+## Pemeriksaan dialog dan audio
+- Dialog lisan: satu kalimat hook.
+- Kalimat hook berasal dari ingatan Siwan atas ucapan terakhir sahabatnya; identitas sahabat tidak diperlihatkan.
+- Tidak ada narasi tambahan.
+- Subtitle Bahasa Indonesia mengikuti kalimat final.
+- TTS / aktor suara untuk sahabat belum dipilih.
+- Karakter suara hook: samar dan jauh seperti ingatan lama; kata-kata tetap harus terbaca jelas.
+- Transisi hook: ambience ruang praktik perlahan menutupi suara ingatan (pilihan pemilik proyek C).
+- Musik latar: minimalis sinematik dengan piano lembut, atmosfer misterius, dan ketegangan yang meningkat perlahan (pilihan pemilik proyek A).
+- Musik harus tetap di bawah dialog/ingatan dan ambience; hindari hentakan dramatis atau melodi yang terlalu sentimental.
+- Komposisi, tempo, tonalitas, instrumen pendukung, level mixing, dan sound design final belum disahkan.
+
+## Ending
+- **Jenis:** Cliffhanger visual.
+- **Gambar akhir:** Petunjuk hanya terlihat sebagian dan tidak terbaca.
+- **Pertanyaan untuk episode berikutnya:** Apa yang sedang dilihat Siwan, dan mengapa hal itu penting?
+- **Jawaban:** Ditahan; tidak ada fakta baru yang ditetapkan.
+
+## Usulan perubahan continuity
+- Perubahan karakter: Tidak ada.
+- Perubahan hubungan: Tidak ada.
+- Perubahan lokasi / properti: Belum ditetapkan.
+- Fakta baru: Tidak ada.
+- Thread misteri: Dua misteri tetap terbuka dan tidak dipecahkan.
+
+## Riwayat revisi
+- **0.6.0:** Arah musik latar ditetapkan sebagai minimalis sinematik dengan piano lembut, atmosfer misterius, dan ketegangan bertahap sesuai pilihan pemilik proyek (A).
+- **0.6.1:** Perincian cue piano pada Scene 02, Scene 03, dan Scene 05 diperbaiki agar konsisten dengan arahan musik; tidak mengubah pilihan atau fakta cerita.
+- **0.5.0:** Transisi hook ditetapkan dengan ambience ruang praktik yang perlahan menutupi suara ingatan, sesuai pilihan pemilik proyek (C). Tidak ada perubahan dialog, sumber suara, atau fakta cerita.
+- **0.4.0:** Suara ingatan sahabat ditetapkan samar dan jauh seperti ingatan lama sesuai pilihan pemilik proyek (B), dengan kejelasan kata tetap terjaga. Tidak mengubah identitas sumber suara atau fakta cerita.
+- **0.2.0:** Arahan reaksi Siwan ditetapkan sebagai emosional tertahan sesuai pilihan pemilik proyek.
+- **0.3.0:** Intensitas reaksi dinaikkan menjadi kuat dan terlihat terguncang, tetapi tetap terkendali, sesuai pilihan pemilik proyek (C). Scene 01, Scene 03, dan arahan akting diperbarui. Fakta cerita dan struktur misteri tidak berubah.
+
+## Persetujuan
+- Review naskah: PENDING
+- Review karakter: PENDING
+- Review continuity: PENDING
+- Persetujuan pemilik proyek: PENDING
