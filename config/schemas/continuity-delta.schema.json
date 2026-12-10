@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rikypee.example/schemas/continuity-delta.schema.json",
+  "title": "DRAMA-AI Proposed Continuity Delta",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["series_id", "episode_id", "base_revision", "status", "changes"],
+  "properties": {
+    "series_id": {"type": "string"},
+    "episode_id": {"type": "string"},
+    "base_revision": {"type": "string"},
+    "status": {"enum": ["PENDING", "APPROVED", "REJECTED", "APPLIED"]},
+    "changes": {"type": "array", "items": {"type": "object", "required": ["change_id", "entity_type", "entity_id", "field", "before", "after", "reason", "approval"], "properties": {"change_id": {"type": "string"}, "entity_type": {"enum": ["CHARACTER", "RELATIONSHIP", "WORLD_FACT", "PLOT_THREAD", "TIMELINE"]}, "entity_id": {"type": "string"}, "field": {"type": "string"}, "before": {}, "after": {}, "reason": {"type": "string"}, "approval": {"enum": ["PENDING", "APPROVED", "REJECTED"]}}, "additionalProperties": false}}
+  }
+}
