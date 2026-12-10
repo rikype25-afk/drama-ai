@@ -1,0 +1,57 @@
+name: DRAMA-AI Scene Batch Preflight — Local Runner
+
+on:
+  workflow_dispatch:
+    inputs:
+      asset_folder:
+        description: "Episode package folder under ~/drama-ai-assets"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drama-ai-scene-preflight
+  cancel-in-progress: false
+
+jobs:
+  validate-scene-batch:
+    runs-on: [self-hosted, linux, x64, drama-ai]
+    timeout-minutes: 15
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+
+      - name: Resolve package directory
+        id: package
+        env:
+          ASSET_FOLDER: ${{ inputs.asset_folder }}
+        run: |
+          if ! [[ "$ASSET_FOLDER" =~ ^[A-Za-z0-9_-]+$ ]]; then
+            echo "Invalid asset folder name."
+            exit 2
+          fi
+          PACKAGE="$HOME/drama-ai-assets/$ASSET_FOLDER"
+          for file in episode-manifest.json storyboard.json series-continuity.json scene-jobs/scene-jobs.json; do
+            if [ ! -f "$PACKAGE/$file" ]; then
+              echo "Missing package file: $PACKAGE/$file"
+              exit 2
+            fi
+          done
+          echo "package=$PACKAGE" >> "$GITHUB_OUTPUT"
+
+      - name: Check Python syntax
+        run: |
+          python3 -m py_compile scripts/validate_scene_batch.py scripts/scene_engine/adapter.py
+
+      - name: Validate scene jobs and local references
+        env:
+          PACKAGE: ${{ steps.package.outputs.package }}
+        run: |
+          python3 scripts/validate_scene_batch.py \
+            --batch "$PACKAGE/scene-jobs/scene-jobs.json" \
+            --package-root "$PACKAGE" \
+            --manifest "$PACKAGE/episode-manifest.json" \
+            --storyboard "$PACKAGE/storyboard.json" \
+            --continuity "$PACKAGE/series-continuity.json"
