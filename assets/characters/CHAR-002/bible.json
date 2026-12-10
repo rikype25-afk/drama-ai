@@ -94,8 +94,10 @@
       "approval": "APPROVED",
       "provenance": "AI-generated original visual candidate created for DRAMA-AI; visual design approved by the user on 2026-12-10",
       "license": "Original project-generated visual; visual approval recorded 2026-12-10",
-      "file_status": "PENDING_REPOSITORY_UPLOAD",
-      "sha256": null
+      "file_status": "UPLOADED_AND_VERIFIED",
+      "sha256": null,
+      "repository_blob_sha": "37b1b88c4d8c39db0f9432229bea1392885efa12",
+      "file_size_bytes": 2268308
     }
   ]
 }
