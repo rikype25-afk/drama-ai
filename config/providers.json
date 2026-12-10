@@ -1,0 +1,35 @@
+{
+  "provider_policy": "free_only",
+  "paid_fallback": false,
+  "auto_upgrade": false,
+  "infrastructure": "github_actions",
+  "quality_priority": "character_consistency",
+  "cloudflare": {
+    "plan_requirement": "Workers Free only",
+    "daily_neuron_limit": 10000,
+    "text_model": "@cf/zai-org/glm-4.7-flash",
+    "image_model": "@cf/runwayml/stable-diffusion-v1-5-img2img",
+    "max_scenes_per_run": 6,
+    "image_width": 576,
+    "image_height": 1024,
+    "image_steps": 15,
+    "img2img_strength": 0.55,
+    "fixed_seed": 1357911
+  },
+  "video": {
+    "generation": "not_available_on_github_hosted_runner",
+    "motion_method": "ffmpeg_ken_burns_from_consistent_scene_images",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "voice": {
+    "automatic_tts": false,
+    "reason": "No verified, non-deprecated, Indonesian-capable free TTS API selected",
+    "manual_voice_track": "voice.wav"
+  },
+  "lip_sync": {
+    "enabled": false,
+    "reason": "No free hosted GPU service approved; GitHub-hosted runner is not a practical GPU inference target"
+  }
+}
