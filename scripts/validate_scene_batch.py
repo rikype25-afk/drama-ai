@@ -138,5 +138,5 @@ def main() -> int:
     return 0
 
 
-if __END__ == "__main__":
+if __name__ == "__main__":
     raise SystemExit(main())
