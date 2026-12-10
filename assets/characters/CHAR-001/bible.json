@@ -9,7 +9,11 @@
     "role": "TBD",
     "age_range": "26–35 years; target visual presentation approximately 30",
     "pronouns": "he/him",
-    "personality": ["warm", "mature", "romantic — visual aura direction only; story personality remains pending"],
+    "personality": [
+      "warm",
+      "mature",
+      "romantic — visual aura direction only; story personality remains pending"
+    ],
     "motivation": "TBD",
     "fear_or_vulnerability": "TBD",
     "character_arc": "TBD",
@@ -72,9 +76,9 @@
       "view": "Master character reference collage: front, three-quarter, profile, full-body front/back, and expression variations",
       "asset_path": "references/siwan-master-character-reference-v0.3.0.png",
       "version": "0.3.0",
-      "approval": "PENDING",
-      "provenance": "AI-generated original visual candidate created for DRAMA-AI Siwan; human review pending",
-      "license": "Pending project rights and usage review",
+      "approval": "APPROVED",
+      "provenance": "AI-generated original visual candidate created for DRAMA-AI Siwan; visual design approved by the user on 2026-12-10",
+      "license": "Original project-generated visual; visual approval recorded 2026-12-10; usage-rights review remains documented as original design",
       "sha256": "43dcd1dd08504cab9c2ec69895c6e961b54dfaff8927e99685768802ccb6c9d3"
     }
   ]
