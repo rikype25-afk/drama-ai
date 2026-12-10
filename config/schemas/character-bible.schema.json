@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rikypee.example/schemas/character-bible.schema.json",
+  "title": "DRAMA-AI Character Bible",
+  "description": "Structured identity and continuity record for an original DRAMA-AI character.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["character_id", "name", "bible_version", "status", "narrative", "physical_identity", "continuity", "references"],
+  "properties": {
+    "character_id": {"type": "string", "pattern": "^CHAR-[A-Z0-9-]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "bible_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "status": {"enum": ["DRAFT", "REVIEW", "APPROVED", "DEPRECATED"]},
+    "story_ids": {"type": "array", "items": {"type": "string"}},
+    "updated_at": {"type": ["string", "null"], "format": "date"},
+    "narrative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "age_range", "personality", "motivation"],
+      "properties": {
+        "role": {"type": "string"},
+        "age_range": {"type": "string"},
+        "pronouns": {"type": "string"},
+        "personality": {"type": "array", "items": {"type": "string"}},
+        "motivation": {"type": "string"},
+        "fear_or_vulnerability": {"type": "string"},
+        "character_arc": {"type": "string"},
+        "relationships": {"type": "array", "items": {"type": "object", "required": ["character_id", "relation"], "properties": {"character_id": {"type": "string"}, "relation": {"type": "string"}}, "additionalProperties": false}}
+      }
+    },
+    "physical_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["face", "skin_tone", "hair", "body"],
+      "properties": {
+        "face": {"type": "object", "required": ["shape", "eyes", "nose", "mouth"], "properties": {"shape": {"type": "string"}, "jaw": {"type": "string"}, "eyebrows": {"type": "string"}, "eyes": {"type": "string"}, "nose": {"type": "string"}, "mouth": {"type": "string"}, "distinguishing_marks": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+        "skin_tone": {"type": "string"},
+        "hair": {"type": "object", "required": ["color", "style"], "properties": {"color": {"type": "string"}, "length": {"type": "string"}, "texture": {"type": "string"}, "hairline": {"type": "string"}, "style": {"type": "string"}}, "additionalProperties": false},
+        "body": {"type": "object", "required": ["height_or_range", "build", "proportions"], "properties": {"height_or_range": {"type": "string"}, "build": {"type": "string"}, "proportions": {"type": "string"}, "posture": {"type": "string"}}, "additionalProperties": false}
+      }
+    },
+    "wardrobe": {"type": "array", "items": {"type": "object", "required": ["item_id", "description", "continuity_rule"], "properties": {"item_id": {"type": "string"}, "description": {"type": "string"}, "color_material": {"type": "string"}, "allowed_variation": {"type": "string"}, "continuity_rule": {"type": "string"}}, "additionalProperties": false}},
+    "voice": {"type": ["object", "null"], "properties": {"locale": {"type": "string"}, "pitch_texture": {"type": "string"}, "accent": {"type": "string"}, "pace": {"type": "string"}, "provenance": {"type": "string"}}, "additionalProperties": false},
+    "continuity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["invariants", "human_review_required"],
+      "properties": {
+        "invariants": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "human_review_required": {"const": true},
+        "identity_guarantee": {"const": false},
+        "approved_by": {"type": ["string", "null"]},
+        "approved_at": {"type": ["string", "null"], "format": "date"}
+      }
+    },
+    "references": {"type": "array", "items": {"type": "object", "required": ["reference_id", "view", "asset_path", "approval"], "properties": {"reference_id": {"type": "string"}, "view": {"type": "string"}, "asset_path": {"type": "string"}, "version": {"type": "string"}, "approval": {"enum": ["PENDING", "APPROVED", "REJECTED"]}, "provenance": {"type": "string"}, "license": {"type": "string"}}, "additionalProperties": false}}
+  }
+}
