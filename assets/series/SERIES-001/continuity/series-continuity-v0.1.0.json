@@ -1,0 +1,84 @@
+{
+  "series_id": "SERIES-001",
+  "revision": "0.1.0",
+  "status": "DRAFT",
+  "timeline": {
+    "current_point": "UNSPECIFIED",
+    "calendar_system": "UNSPECIFIED",
+    "notes": "Baseline kontinuitas awal THE SILENT PATIENT. Kecelakaan di jalan pegunungan terjadi tujuh tahun sebelum titik cerita utama; tanggal kalender dan titik waktu cerita utama belum ditetapkan."
+  },
+  "characters": [
+    {
+      "character_id": "CHAR-001",
+      "character_bible_version": "0.4.0",
+      "state": {
+        "location_id": null,
+        "costume_state": null,
+        "physical_condition": null,
+        "emotional_state": null,
+        "possessions": [],
+        "knowledge": []
+      }
+    },
+    {
+      "character_id": "CHAR-002",
+      "character_bible_version": "1.1.0",
+      "state": {
+        "location_id": null,
+        "costume_state": null,
+        "physical_condition": null,
+        "emotional_state": null,
+        "possessions": [],
+        "knowledge": []
+      }
+    }
+  ],
+  "relationships": [],
+  "world_facts": [
+    {
+      "fact_id": "FACT-001",
+      "fact": "Sebuah kecelakaan terjadi di jalan pegunungan tujuh tahun sebelum titik cerita utama.",
+      "canon_status": "APPROVED",
+      "introduced_in_episode": null
+    },
+    {
+      "fact_id": "FACT-002",
+      "fact": "Sahabat Siwan menghilang setelah kecelakaan tersebut dan dianggap telah meninggal.",
+      "canon_status": "APPROVED",
+      "introduced_in_episode": null
+    },
+    {
+      "fact_id": "FACT-003",
+      "fact": "Kalimat terakhir sahabat Siwan sebelum kecelakaan adalah: “He's still alive, Siwan.”",
+      "canon_status": "APPROVED",
+      "introduced_in_episode": null
+    },
+    {
+      "fact_id": "FACT-004",
+      "fact": "Kata “he” dalam kalimat terakhir tersebut merujuk kepada seorang pria ketiga yang berbeda dari sahabat Siwan.",
+      "canon_status": "APPROVED",
+      "introduced_in_episode": null
+    },
+    {
+      "fact_id": "FACT-005",
+      "fact": "Pria ketiga tersebut juga diyakini telah meninggal; identitas dan hubungannya dengan pasien tak dikenal belum terungkap.",
+      "canon_status": "APPROVED",
+      "introduced_in_episode": null
+    }
+  ],
+  "plot_threads": [
+    {
+      "thread_id": "THREAD-001",
+      "summary": "Keberadaan dan nasib sahabat Siwan yang menghilang setelah kecelakaan tujuh tahun lalu.",
+      "status": "OPEN",
+      "last_updated_episode": null
+    },
+    {
+      "thread_id": "THREAD-002",
+      "summary": "Identitas pria ketiga yang diyakini meninggal, makna kalimat “He's still alive, Siwan.”, serta kemungkinan keterkaitannya dengan pasien tak dikenal.",
+      "status": "OPEN",
+      "last_updated_episode": null
+    }
+  ],
+  "episode_history": []
+}
