@@ -1,0 +1,33 @@
+{
+  "episode_id": "EP-001",
+  "report_version": "0.1.0",
+  "status": "DRAFT",
+  "created_at": null,
+  "shots": [
+    {
+      "shot_id": "SHOT-001",
+      "output": {
+        "relative_path": "generated/SHOT-001/output.mp4",
+        "sha256": "REPLACE_WITH_64_CHARACTER_SHA256"
+      },
+      "characters": [],
+      "checks": {
+        "face_identity": "PENDING",
+        "hair": "PENDING",
+        "skin_tone": "PENDING",
+        "body_proportions": "PENDING",
+        "wardrobe": "PENDING",
+        "accessories_props": "PENDING",
+        "age_presentation": "PENDING",
+        "anatomy_artifacts": "PENDING",
+        "framing_focus": "PENDING",
+        "lighting_environment": "PENDING",
+        "shot_to_shot_continuity": "PENDING"
+      },
+      "decision": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": "Draft only. Replace output checksum and character pins; complete human visual review."
+    }
+  ]
+}
