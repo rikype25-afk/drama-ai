@@ -1,0 +1,73 @@
+name: RIKYPEE AI Drama Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag containing generated episode assets"
+        required: true
+        type: string
+      episode_title:
+        description: "Episode title"
+        required: true
+        type: string
+      min_duration:
+        description: "Minimum episode duration in seconds"
+        required: true
+        default: "60"
+        type: string
+      max_duration:
+        description: "Maximum episode duration in seconds"
+        required: true
+        default: "90"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drama-production-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+jobs:
+  assemble-and-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version
+          ffprobe -version
+
+      - name: Download AI-generated episode assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          mkdir -p input
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir input
+          echo "Downloaded assets:"
+          find input -maxdepth 1 -type f -printf '%f (%s bytes)\n'
+          test "$(find input -maxdepth 1 -type f | wc -l)" -gt 0
+
+      - name: Validate and render episode
+        run: |
+          python scripts/render_episode.py \
+            --input input \
+            --output output/episode.mp4 \
+            --title "${{ inputs.episode_title }}" \
+            --min-duration "${{ inputs.min_duration }}" \
+            --max-duration "${{ inputs.max_duration }}"
+
+      - name: Upload final episode
+        uses: actions/upload-artifact@v4
+        with:
+          name: rikypee-ai-drama-${{ github.run_number }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 7
