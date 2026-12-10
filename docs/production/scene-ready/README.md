@@ -23,3 +23,5 @@ These profiles do not replace an approved episode script, storyboard, series-con
 
 - [Scene consistency test plan](SCENE-CONSISTENCY-TEST-PLAN-v1.0.0.md) — five-case visual continuity protocol; execution not yet run.
 - [Character consistency test workspace](consistency-workspace/README.md) — pinned test matrix and reserved output/review locations.
+
+- [Local image-generation backend decision](LOCAL-IMAGE-GENERATION-BACKEND-DECISION-v1.0.0.md) — ComfyUI selected as a provisional local candidate; installation and model selection are blocked pending target-computer qualification.
