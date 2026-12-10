@@ -1,0 +1,69 @@
+{
+  "profile_version": "2.0.0",
+  "project": "DRAMA-AI",
+  "production_mode": "semi_automated",
+  "creative": {
+    "genre_policy": "multi_genre",
+    "supported_genres": ["family_drama", "romance", "action", "horror", "fantasy", "hybrid"],
+    "primary_language": "id-ID",
+    "dialogue_language": "Indonesian",
+    "visual_style": "photorealistic_cinematic",
+    "originality": "original_characters_and_stories_only"
+  },
+  "delivery": {
+    "episode_duration_seconds": {"min": 60, "max": 90},
+    "aspect_ratio": "9:16",
+    "resolution": {"width": 1080, "height": 1920},
+    "fps": 30,
+    "container": "mp4",
+    "video_codec": "libx264",
+    "audio": {"sample_rate_hz": 48000, "channels": 2}
+  },
+  "continuity": {
+    "priority": "highest",
+    "character_bible_required": true,
+    "canonical_reference_required": true,
+    "wardrobe_lock_required": true,
+    "per_scene_reference_required": true,
+    "human_identity_review_required": true,
+    "identity_guarantee": false
+  },
+  "automation_gates": {
+    "script_requires_approval": true,
+    "character_bible_requires_approval": true,
+    "storyboard_requires_approval": true,
+    "scene_generation_requires_approved_storyboard": true,
+    "final_render_requires_human_review": true,
+    "publishing_is_manual": true,
+    "automatic_repair_max_attempts": 2
+  },
+  "infrastructure": {
+    "control_plane": "github",
+    "execution": "self_hosted_local_runner",
+    "external_ai_api_required": false,
+    "paid_provider_allowed": false,
+    "paid_fallback_allowed": false,
+    "automatic_upgrade_allowed": false,
+    "large_media_in_git": false
+  },
+  "production_pipeline": [
+    "concept",
+    "script",
+    "character_bible",
+    "storyboard",
+    "asset_generation_local",
+    "scene_production_local",
+    "voice_and_audio_local",
+    "editing",
+    "technical_qc",
+    "human_visual_review",
+    "final_approval",
+    "manual_publication"
+  ],
+  "status": {
+    "profile": "configured",
+    "local_ai_models": "not_installed",
+    "hardware_qualification": "pending",
+    "full_ai_episode_generation": "not_ready"
+  }
+}
