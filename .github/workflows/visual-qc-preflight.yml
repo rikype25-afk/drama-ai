@@ -1,0 +1,33 @@
+name: DRAMA-AI Visual QC Preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      asset_folder:
+        description: Folder under ~/drama-ai-assets containing the episode package
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate-visual-qc:
+    runs-on: [self-hosted, linux, x64, drama-ai]
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate visual QC report
+        env:
+          ASSET_FOLDER: \${{ inputs.asset_folder }}
+        run: |
+          PACKAGE="$HOME/drama-ai-assets/$ASSET_FOLDER"
+          test -d "$PACKAGE"
+          python3 -m py_compile scripts/validate_visual_qc.py
+          python3 scripts/validate_visual_qc.py \
+            --report "$PACKAGE/reviews/visual-qc-report.json" \
+            --package-root "$PACKAGE" \
+            --manifest "$PACKAGE/episode-manifest.json" \
+            --storyboard "$PACKAGE/storyboard.json"
