@@ -58,5 +58,5 @@
       "SIWAN-REF-001"
     ]
   },
-  "notes": "User approved the generated master visual reference on 2026-12-10. The Character Bible remains DRAFT because narrative fields are TBD. The binary reference PNG is currently included in the downloadable character package; it still must be committed to this character's references folder in the repository before the repository identity-lock validator can pass."
+  "notes": "User approved the generated master visual reference on 2026-12-10. The PNG has been committed to assets/characters/CHAR-001/siwan-master-character-reference-v0.3.0.png on branch ai-drama-studio-v2.0-local. bible.json now points to this file relative to the CHAR-001 directory. The Character Bible remains DRAFT because narrative fields are TBD; visual approval does not approve the complete narrative Character Bible or activate an identity lock."
 }
