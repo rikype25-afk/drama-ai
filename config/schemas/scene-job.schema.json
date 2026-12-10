@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rikypee.example/schemas/scene-job.schema.json",
+  "title": "DRAMA-AI Scene Job",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["episode_id", "shot_id", "job_version", "status", "duration_seconds", "storyboard_version", "continuity_state_revision", "action", "visual_direction", "characters", "references", "output", "review"],
+  "properties": {
+    "episode_id": {"type": "string"},
+    "shot_id": {"type": "string", "pattern": "^SHOT-[A-Z0-9-]+$"},
+    "job_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "status": {"enum": ["DRAFT", "READY", "QUEUED", "RUNNING", "GENERATED", "REVIEW_REQUIRED", "APPROVED", "BLOCKED", "FAILED", "REJECTED", "REVISION_REQUIRED"]},
+    "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "storyboard_version": {"type": "string"},
+    "continuity_state_revision": {"type": "string"},
+    "action": {"type": "string"},
+    "visual_direction": {"type": "object", "required": ["shot_size", "angle", "camera_movement", "lighting"], "properties": {"shot_size": {"type": "string"}, "angle": {"type": "string"}, "lens_intent": {"type": "string"}, "camera_movement": {"type": "string"}, "lighting": {"type": "string"}, "atmosphere": {"type": "string"}, "color_direction": {"type": "string"}}, "additionalProperties": false},
+    "characters": {"type": "array", "items": {"type": "object", "required": ["character_id", "bible_version", "reference_ids"], "properties": {"character_id": {"type": "string"}, "bible_version": {"type": "string"}, "reference_ids": {"type": "array", "items": {"type": "string"}}, "costume_state": {"type": "string"}, "expression": {"type": "string"}, "pose": {"type": "string"}}, "additionalProperties": false}},
+    "references": {"type": "array", "items": {"type": "object", "required": ["reference_id", "asset_path", "asset_type"], "properties": {"reference_id": {"type": "string"}, "asset_path": {"type": "string"}, "asset_type": {"enum": ["character", "location", "prop", "style", "other"]}, "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}}, "additionalProperties": false}},
+    "generation": {"type": "object", "properties": {"adapter_id": {"type": "string"}, "model_id": {"type": "string"}, "seed": {"type": ["integer", "null"]}, "settings": {"type": "object"}, "timeout_seconds": {"type": "integer", "minimum": 1}, "max_attempts": {"type": "integer", "minimum": 1, "maximum": 3}}, "additionalProperties": false},
+    "output": {"type": "object", "required": ["relative_path", "format"], "properties": {"relative_path": {"type": "string"}, "format": {"enum": ["mp4", "png_sequence", "webm"]}, "sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"}}, "additionalProperties": false},
+    "review": {"type": "object", "required": ["status", "reviewer"], "properties": {"status": {"enum": ["PENDING", "APPROVED", "REJECTED", "REVISION_REQUIRED"]}, "reviewer": {"type": ["string", "null"]}, "notes": {"type": "string"}, "identity_check": {"enum": ["PENDING", "PASS", "FAIL"]}, "visual_quality_check": {"enum": ["PENDING", "PASS", "FAIL"]}}, "additionalProperties": false}
+  }
+}
