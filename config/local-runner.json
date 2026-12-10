@@ -1,0 +1,53 @@
+{
+  "studio_name": "DRAMA-AI",
+  "version": "2.0.0",
+  "architecture": "github_control_plane_self_hosted_local_ai_runner",
+  "infrastructure": {
+    "control_plane": "github",
+    "execution": "self_hosted_runner",
+    "runner_labels": ["self-hosted", "linux", "x64", "drama-ai"],
+    "network_required_for_inference": false,
+    "external_ai_api_required": false,
+    "paid_provider_allowed": false,
+    "paid_fallback": false,
+    "auto_upgrade": false
+  },
+  "production": {
+    "visual_style": "photorealistic_cinematic",
+    "priority": "character_consistency",
+    "episode_duration_seconds": {"min": 60, "max": 90},
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "container": "mp4",
+    "video_codec": "libx264"
+  },
+  "local_engines": {
+    "story_planning": {"status": "planned", "candidate": "local_llm_runtime"},
+    "image_generation": {"status": "planned", "candidate": "stable_diffusion_or_comfyui"},
+    "image_to_video": {"status": "planned", "candidate": "local_open_source_video_model"},
+    "tts": {"status": "planned", "candidate": "piper_or_other_locally_verified_indonesian_tts"},
+    "lip_sync": {"status": "planned", "candidate": "musetalk_or_compatible_local_model"},
+    "editing_and_encoding": {"status": "available", "engine": "ffmpeg"},
+    "quality_control": {"status": "planned", "engine": "python_opencv"}
+  },
+  "character_consistency": {
+    "character_bible_required": true,
+    "canonical_reference_assets_required": true,
+    "reference_per_scene": true,
+    "identity_guarantee": false,
+    "human_review_required": true
+  },
+  "storage": {
+    "local_asset_root": "~/drama-ai-assets",
+    "generated_output": "output",
+    "large_media_in_git": false
+  },
+  "safety": {
+    "no_secrets_in_repository": true,
+    "no_paid_api_or_runner_without_explicit_approval": true,
+    "no_automatic_provider_fallback": true,
+    "preserve_legacy_branch": true
+  }
+}
