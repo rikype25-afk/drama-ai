@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rikypee.example/schemas/series-continuity.schema.json",
+  "title": "DRAMA-AI Series Continuity State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["series_id", "revision", "status", "timeline", "characters", "relationships", "world_facts", "plot_threads", "episode_history"],
+  "properties": {
+    "series_id": {"type": "string", "pattern": "^SERIES-[A-Z0-9-]+$"},
+    "revision": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "status": {"enum": ["DRAFT", "REVIEW", "APPROVED", "ARCHIVED"]},
+    "timeline": {"type": "object", "required": ["current_point"], "properties": {"current_point": {"type": "string"}, "calendar_system": {"type": "string"}, "notes": {"type": "string"}}, "additionalProperties": false},
+    "characters": {"type": "array", "items": {"type": "object", "required": ["character_id", "character_bible_version", "state"], "properties": {"character_id": {"type": "string", "pattern": "^CHAR-[A-Z0-9-]+$"}, "character_bible_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"}, "state": {"type": "object", "properties": {"location_id": {"type": ["string", "null"]}, "costume_state": {"type": ["string", "null"]}, "physical_condition": {"type": ["string", "null"]}, "emotional_state": {"type": ["string", "null"]}, "possessions": {"type": "array", "items": {"type": "string"}}, "knowledge": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": true}}, "additionalProperties": false}},
+    "relationships": {"type": "array", "items": {"type": "object", "required": ["from_character_id", "to_character_id", "relationship", "status"], "properties": {"from_character_id": {"type": "string"}, "to_character_id": {"type": "string"}, "relationship": {"type": "string"}, "status": {"type": "string"}, "notes": {"type": "string"}}, "additionalProperties": false}},
+    "world_facts": {"type": "array", "items": {"type": "object", "required": ["fact_id", "fact", "canon_status"], "properties": {"fact_id": {"type": "string"}, "fact": {"type": "string"}, "canon_status": {"enum": ["PROPOSED", "APPROVED", "RETIRED"]}, "introduced_in_episode": {"type": ["string", "null"]}}, "additionalProperties": false}},
+    "plot_threads": {"type": "array", "items": {"type": "object", "required": ["thread_id", "summary", "status"], "properties": {"thread_id": {"type": "string"}, "summary": {"type": "string"}, "status": {"enum": ["OPEN", "ADVANCED", "RESOLVED", "ABANDONED"]}, "last_updated_episode": {"type": ["string", "null"]}}, "additionalProperties": false}},
+    "episode_history": {"type": "array", "items": {"type": "object", "required": ["episode_id", "manifest_version", "continuity_revision_in", "continuity_revision_out", "approval"], "properties": {"episode_id": {"type": "string"}, "manifest_version": {"type": "string"}, "continuity_revision_in": {"type": "string"}, "continuity_revision_out": {"type": "string"}, "approval": {"enum": ["PENDING", "APPROVED", "REJECTED"]}}, "additionalProperties": false}}
+  }
+}
