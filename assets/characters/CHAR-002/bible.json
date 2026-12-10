@@ -2,7 +2,7 @@
   "character_id": "CHAR-002",
   "name": "Han Seo-yun",
   "korean_name": "한서윤",
-  "bible_version": "1.0.0",
+  "bible_version": "1.1.0",
   "status": "APPROVED",
   "story_ids": [
     "THE-SILENT-PATIENT"
@@ -68,7 +68,13 @@
     "Camera",
     "Work bag"
   ],
-  "voice": null,
+  "voice": {
+    "locale": "Bahasa Indonesia (Indonesia)",
+    "pitch_texture": "Suara wanita dewasa; nada medium yang lembut, elegan, hangat, dan jernih.",
+    "accent": "Bahasa Indonesia natural dan jelas; aksen regional spesifik belum ditetapkan.",
+    "pace": "Tempo sedang dan luwes; tetap artikulatif saat investigasi, lebih lembut dalam momen personal.",
+    "provenance": "Profil suara disetujui pengguna pada 2026-12-10; pilihan 2B. Profil suara produksi, terpisah dari identitas visual."
+  },
   "continuity": {
     "invariants": [
       "Preserve the same oval face and natural feminine facial structure.",
