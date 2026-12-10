@@ -23,10 +23,13 @@ jobs:
         with:
           python-version: "3.11"
       - name: Create character package
+        env:
+          CHARACTER_ID: \${{ inputs.character_id }}
+          CHARACTER_NAME: \${{ inputs.character_name }}
         run: |
           python scripts/create_character_package.py \
-            --character-id "\${{ inputs.character_id }}" \
-            --name "\${{ inputs.character_name }}" \
+            --character-id "$CHARACTER_ID" \
+            --name "$CHARACTER_NAME" \
             --output character-package
       - name: Validate draft brief
         run: python scripts/validate_character_brief.py --brief character-package/character-creation-brief.json
