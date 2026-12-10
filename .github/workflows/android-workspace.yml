@@ -54,12 +54,7 @@ jobs:
           EPISODE_TITLE: ${{ inputs.title }}
           GENRE: ${{ inputs.genre }}
         run: |
-          python3 scripts/create_episode_workspace.py \\
-            --series-id "$SERIES_ID" \\
-            --episode-id "$EPISODE_ID" \\
-            --title "$EPISODE_TITLE" \\
-            --genre "$GENRE" \\
-            --output drama-ai-episode-workspace
+          python3 scripts/create_episode_workspace.py --series-id "$SERIES_ID" --episode-id "$EPISODE_ID" --title "$EPISODE_TITLE" --genre "$GENRE" --output drama-ai-episode-workspace
 
       - name: Package workspace ZIP
         run: |
