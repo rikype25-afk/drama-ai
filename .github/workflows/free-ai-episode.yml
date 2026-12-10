@@ -48,10 +48,13 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           DRAMA_AI_FREE_PLAN_ACK: ${{ secrets.DRAMA_AI_FREE_PLAN_ACK }}
+        env:
+          EPISODE_IDEA: ${{ inputs.episode_idea }}
+          CHARACTER_IDENTITY: ${{ inputs.character_identity }}
         run: |
           python scripts/generate_episode_assets.py \
-            --idea "${{ inputs.episode_idea }}" \
-            --character "${{ inputs.character_identity }}" \
+            --idea "$EPISODE_IDEA" \
+            --character "$CHARACTER_IDENTITY" \
             --output-dir generated
 
       - name: Render final vertical episode
