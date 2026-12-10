@@ -8,7 +8,7 @@
       "shot_id": "SHOT-001",
       "output": {
         "relative_path": "generated/SHOT-001/output.mp4",
-        "sha256": "REPLACE_WITH_64_CHARACTER_SHA256"
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
       },
       "characters": [],
       "checks": {
