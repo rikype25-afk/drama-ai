@@ -3,21 +3,43 @@
   "name": "Siwan",
   "bible_version": "0.3.0",
   "status": "DRAFT",
-  "story_ids": [],
+  "story_ids": [
+    "THE-SILENT-PATIENT"
+  ],
   "updated_at": "2026-12-10",
   "narrative": {
-    "role": "TBD",
-    "age_range": "26–35 years; target visual presentation approximately 30",
+    "role": "Psychiatrist at a hospital in Seoul",
+    "age_range": "Approximately 30 years old in the story; exact date of birth is not established",
     "pronouns": "he/him",
     "personality": [
-      "warm",
-      "mature",
-      "romantic — visual aura direction only; story personality remains pending"
+      "calm and professional in public",
+      "intelligent",
+      "empathetic",
+      "polite",
+      "warm and attentive in private",
+      "romantic in the developing slow-burn relationship",
+      "struggles to discuss his own problems"
     ],
-    "motivation": "TBD",
-    "fear_or_vulnerability": "TBD",
-    "character_arc": "TBD",
-    "relationships": []
+    "motivation": "Uncover the truth about the mountain-road accident seven years ago, his missing best friend, and the connection between his past and the Unknown Patient.",
+    "fear_or_vulnerability": "Survivor guilt and unresolved trauma related to the accident; he has incomplete memories of that night. The full extent remains unrevealed.",
+    "character_arc": "TBD — to be developed through the episode arc; no additional arc is canon yet.",
+    "relationships": [
+      {
+        "character_id": "CHAR-002",
+        "name": "Han Seo-yun",
+        "relationship": "An investigative journalist who approaches him about the missing Unknown Patient; trust and a slow-burn romantic connection develop during the investigation."
+      },
+      {
+        "character_id": "UNKNOWN",
+        "name": "Missing best friend",
+        "relationship": "Drove the car during the mountain-road accident seven years ago, then disappeared; Siwan has believed him dead, but his fate remains unresolved."
+      },
+      {
+        "character_id": "UNKNOWN",
+        "name": "Third man believed dead",
+        "relationship": "A man who was like a brother to Siwan and is connected to the unresolved events surrounding the accident; identity and role remain unrevealed."
+      }
+    ]
   },
   "physical_identity": {
     "face": {
