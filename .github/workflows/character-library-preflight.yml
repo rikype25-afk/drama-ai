@@ -1,0 +1,32 @@
+name: DRAMA-AI Character Library Preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      character_dir:
+        description: Directory containing CHAR-ID/bible.json
+        required: true
+        type: string
+        default: assets/characters
+
+permissions:
+  contents: read
+
+jobs:
+  validate-character-library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+      - name: Validate character bibles and reference assets
+        env:
+          CHARACTER_DIR: ${{ inputs.character_dir }}
+        run: |
+          case "$CHARACTER_DIR" in
+            assets/characters|episode-workspace/characters) ;;
+            *) echo "Unsupported character directory path."; exit 2 ;;
+          esac
+          python3 scripts/validate_character_library.py \
+            --characters-dir "$CHARACTER_DIR" \
+            --package-root .
