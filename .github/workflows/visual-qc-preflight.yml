@@ -23,6 +23,9 @@ jobs:
         env:
           ASSET_FOLDER: \${{ inputs.asset_folder }}
         run: |
+          case "$ASSET_FOLDER" in
+            ""|/*|*..*) echo "Unsafe asset_folder path"; exit 2 ;;
+          esac
           PACKAGE="$HOME/drama-ai-assets/$ASSET_FOLDER"
           test -d "$PACKAGE"
           python3 -m py_compile scripts/validate_visual_qc.py
