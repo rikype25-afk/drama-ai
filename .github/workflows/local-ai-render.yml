@@ -1,0 +1,71 @@
+name: DRAMA-AI Local AI Runner — Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      asset_folder:
+        description: "Folder name under ~/drama-ai-assets (letters, numbers, _ and - only)"
+        required: true
+        type: string
+      episode_title:
+        description: "Episode title"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drama-ai-local-render
+  cancel-in-progress: false
+
+jobs:
+  local-render:
+    # Requires a user-owned Linux x64 computer registered with the custom drama-ai label.
+    runs-on: [self-hosted, linux, x64, drama-ai]
+    timeout-minutes: 180
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+
+      - name: Check local runner prerequisites
+        run: python3 scripts/check_local_runner.py
+
+      - name: Validate local asset folder
+        id: assets
+        env:
+          ASSET_FOLDER: ${{ inputs.asset_folder }}
+        run: |
+          if ! [[ "$ASSET_FOLDER" =~ ^[A-Za-z0-9_-]+$ ]]; then
+            echo "Invalid asset folder name."
+            exit 2
+          fi
+          ASSET_ROOT="$HOME/drama-ai-assets"
+          INPUT_DIR="$ASSET_ROOT/$ASSET_FOLDER"
+          if [ ! -d "$INPUT_DIR" ]; then
+            echo "Folder not found: $INPUT_DIR"
+            echo "Create it and add scene-01.mp4, scene-02.mp4, etc."
+            exit 2
+          fi
+          echo "input_dir=$INPUT_DIR" >> "$GITHUB_OUTPUT"
+          find "$INPUT_DIR" -maxdepth 1 -type f -printf '%f (%s bytes)\n'
+
+      - name: Assemble and render episode
+        env:
+          INPUT_DIR: ${{ steps.assets.outputs.input_dir }}
+          EPISODE_TITLE: ${{ inputs.episode_title }}
+        run: |
+          python3 scripts/render_episode.py \
+            --input "$INPUT_DIR" \
+            --output output/episode.mp4 \
+            --title "$EPISODE_TITLE" \
+            --min-duration 60 \
+            --max-duration 90
+
+      - name: Upload episode and render report
+        uses: actions/upload-artifact@v4
+        with:
+          name: drama-ai-local-episode-${{ github.run_number }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 7
