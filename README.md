@@ -95,4 +95,4 @@ Run locally with Python 3:
 python3 scripts/validate_visual_qc.py --report reviews/visual-qc-report.json --package-root . --manifest episode-manifest.json --storyboard storyboard.json
 ```
 
-The manual **DRAMA-AI Visual QC Preflight** workflow runs this metadata and asset-integrity check on the self-hosted runner. It does not perform AI face matching or automated visual similarity. Human comparison against canonical references remains mandatory until a licensed local vision model is explicitly installed and tested.
+The manual **DRAMA-AI Visual QC Preflight** workflow runs this metadata and asset-integrity check on the self-hosted runner. The **DRAMA-AI Visual QC Validator Tests** workflow runs Python syntax checks, JSON parsing and smoke tests on a GitHub-hosted runner. It does not perform AI face matching or automated visual similarity. Human comparison against canonical references remains mandatory until a licensed local vision model is explicitly installed and tested.
