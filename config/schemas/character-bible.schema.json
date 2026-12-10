@@ -53,6 +53,6 @@
         "approved_at": {"type": ["string", "null"], "format": "date"}
       }
     },
-    "references": {"type": "array", "items": {"type": "object", "required": ["reference_id", "view", "asset_path", "approval"], "properties": {"reference_id": {"type": "string"}, "view": {"type": "string"}, "asset_path": {"type": "string"}, "version": {"type": "string"}, "approval": {"enum": ["PENDING", "APPROVED", "REJECTED"]}, "provenance": {"type": "string"}, "license": {"type": "string"}}, "additionalProperties": false}}
+    "references": {"type": "array", "items": {"type": "object", "required": ["reference_id", "view", "asset_path", "approval"], "properties": {"reference_id": {"type": "string"}, "view": {"type": "string"}, "asset_path": {"type": "string"}, "version": {"type": "string"}, "approval": {"enum": ["PENDING", "APPROVED", "REJECTED"]}, "provenance": {"type": "string"}, "license": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}}, "additionalProperties": false}}
   }
 }
