@@ -56,22 +56,10 @@ jobs:
         run: |
           python3 scripts/create_episode_workspace.py --series-id "$SERIES_ID" --episode-id "$EPISODE_ID" --title "$EPISODE_TITLE" --genre "$GENRE" --output drama-ai-episode-workspace
 
-      - name: Package workspace ZIP
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          from zipfile import ZIP_DEFLATED, ZipFile
-          root = Path('drama-ai-episode-workspace')
-          with ZipFile('drama-ai-episode-workspace.zip', 'w', ZIP_DEFLATED) as archive:
-              for path in sorted(root.rglob('*')):
-                  if path.is_file():
-                      archive.write(path, path.relative_to(root.parent))
-          PY
-
       - name: Upload workspace artifact
         uses: actions/upload-artifact@v4
         with:
           name: drama-ai-episode-workspace
-          path: drama-ai-episode-workspace.zip
+          path: drama-ai-episode-workspace/
           if-no-files-found: error
           retention-days: 7
