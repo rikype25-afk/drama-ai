@@ -1,0 +1,75 @@
+{
+  "character_id": "CHAR-002",
+  "brief_version": "1.0.0",
+  "status": "DRAFT",
+  "character_name": "Han Seo-yun",
+  "korean_name": "한서윤",
+  "creative_direction": {
+    "genre": "Romance + Mystery",
+    "world": "Modern South Korea, primarily Seoul",
+    "visual_style": "Photorealistic cinematic Korean drama",
+    "palette": [
+      "Navy",
+      "Charcoal",
+      "Black",
+      "Muted Gray",
+      "Warm Neutral"
+    ]
+  },
+  "story_role": {
+    "role": "South Korean investigative journalist",
+    "age": 28,
+    "personality": [
+      "Intelligent",
+      "Brave",
+      "Critical",
+      "Independent",
+      "Empathetic",
+      "Cautious about trusting others"
+    ],
+    "motivation": "Investigate the disappearance of the Unknown Patient and uncover the truth connected to Siwan's past",
+    "conflict": "TBD",
+    "relationships": [
+      "Siwan (CHAR-001): investigation partner and slow-burn romantic connection"
+    ]
+  },
+  "visual_design": {
+    "silhouette": "Elegant, confident adult woman with realistic proportions",
+    "face": "Oval face with natural feminine features and expressive sharp dark-brown eyes",
+    "skin_tone": "Fair natural skin with a warm undertone",
+    "hair": "Long dark brown-black hair with soft natural waves",
+    "body": "Realistic adult human proportions; exact height and build TBD",
+    "wardrobe": [
+      "Modern dark professional blazer",
+      "Simple understated top",
+      "Tailored trousers",
+      "Practical elegant shoes"
+    ],
+    "signature_details": [
+      "Press ID"
+    ],
+    "props": [
+      "Camera",
+      "Work bag"
+    ],
+    "voice_direction": "TBD"
+  },
+  "continuity_rules": [
+    "Preserve the same facial structure, oval face, and expressive dark-brown eyes.",
+    "Preserve long dark brown-black softly wavy hair.",
+    "Preserve fair natural skin with a warm undertone.",
+    "Preserve realistic adult human anatomy and proportions.",
+    "Maintain professional investigative-journalist styling.",
+    "Do not use a doctor's coat, medical scrubs, or imply that Seo-yun is a healthcare professional.",
+    "Use press ID, camera, and work bag when appropriate to the scene.",
+    "Expression and lighting may change but must not redefine facial identity."
+  ],
+  "reference_rights": {
+    "source_status": "ORIGINAL_DESIGN",
+    "rights_notes": "AI-generated original visual candidate created for this project; the user approved the visual design on 2026-12-10. Approval covers the visual reference only, not every narrative detail or an active identity lock.",
+    "source_urls_or_ids": [
+      "SEOYUN-REF-001"
+    ]
+  },
+  "notes": "The visual candidate is approved by the user. The generated PNG still needs to be uploaded to this repository. Exact height (167 cm shown in the image), build, voice, and remaining narrative fields are not canonically approved."
+}
