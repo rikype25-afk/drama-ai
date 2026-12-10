@@ -1,0 +1,11 @@
+{
+  "series_id": "SERIES-001",
+  "revision": "1.0.0",
+  "status": "DRAFT",
+  "timeline": {"current_point": "TBD", "calendar_system": "TBD", "notes": "Isi hanya fakta yang telah disepakati."},
+  "characters": [],
+  "relationships": [],
+  "world_facts": [],
+  "plot_threads": [],
+  "episode_history": []
+}
