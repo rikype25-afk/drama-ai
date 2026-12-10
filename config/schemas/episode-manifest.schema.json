@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rikypee.example/schemas/episode-manifest.schema.json",
+  "title": "DRAMA-AI Episode Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["series_id", "episode_id", "title", "version", "status", "language", "target_duration_seconds", "character_pins", "storyboard_path", "approval"],
+  "properties": {
+    "series_id": {"type": "string", "pattern": "^SERIES-[A-Z0-9-]+$"},
+    "episode_id": {"type": "string", "pattern": "^EP-[A-Z0-9-]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "status": {"enum": ["DRAFT", "SCRIPT_REVIEW", "SCRIPT_APPROVED", "STORYBOARD_REVIEW", "STORYBOARD_APPROVED", "PRODUCTION", "SCENE_REVIEW", "FINAL_REVIEW", "APPROVED", "REJECTED"]},
+    "language": {"type": "string", "default": "id-ID"},
+    "target_duration_seconds": {"type": "integer", "minimum": 60, "maximum": 90},
+    "genre": {"type": "object", "required": ["primary"], "properties": {"primary": {"type": "string"}, "secondary": {"type": ["string", "null"]}}, "additionalProperties": false},
+    "character_pins": {"type": "array", "items": {"type": "object", "required": ["character_id", "character_bible_version"], "properties": {"character_id": {"type": "string", "pattern": "^CHAR-[A-Z0-9-]+$"}, "character_bible_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"}, "reference_ids": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}},
+    "script_path": {"type": "string"},
+    "storyboard_path": {"type": "string"},
+    "continuity_state_revision": {"type": ["string", "null"]},
+    "asset_root": {"type": "string"},
+    "approval": {"type": "object", "required": ["script", "storyboard", "final"], "properties": {"script": {"enum": ["PENDING", "APPROVED", "REJECTED"]}, "storyboard": {"enum": ["PENDING", "APPROVED", "REJECTED"]}, "final": {"enum": ["PENDING", "APPROVED", "REJECTED"]}, "approved_by": {"type": ["string", "null"]}}, "additionalProperties": false}
+  }
+}
