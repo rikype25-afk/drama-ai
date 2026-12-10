@@ -1,0 +1,47 @@
+{
+  "character_id": "CHAR-001",
+  "brief_version": "0.3.0",
+  "status": "DRAFT",
+  "character_name": "Siwan",
+  "creative_direction": {
+    "genre": "TBD",
+    "world": "TBD",
+    "visual_style": "Realistic cinematic human; East Asian China–Korea-inspired visual direction",
+    "palette": ["Charcoal", "Warm Ivory", "Muted Olive", "Dark Brown", "Warm Tan"]
+  },
+  "story_role": {
+    "role": "TBD",
+    "age_presentation": "Male adult, 26–35 years; target visual presentation approximately 30",
+    "personality": ["Warm, mature, romantic — approved visual aura direction; narrative personality TBD"],
+    "motivation": "TBD",
+    "conflict": "TBD",
+    "relationships": []
+  },
+  "visual_design": {
+    "silhouette": "Lean-athletic adult male with realistic proportions and balanced shoulders",
+    "face": "Oval face, defined moderately masculine jaw, dark moderately thick straight eyebrows, dark-brown almond-shaped eyes, proportionate straight-bridge nose, medium natural lips; China–Korea-inspired aesthetic",
+    "skin_tone": "Light-medium beige with warm-neutral undertone and natural realistic texture",
+    "hair": "Natural black, slightly wavy, short-to-medium two-block textured hairstyle with neat sides and textured volume on top",
+    "body": "Realistic adult human anatomy; lean athletic build; exact height TBD",
+    "wardrobe": ["Charcoal casual jacket or overshirt", "Plain warm-ivory shirt", "Dark charcoal trousers", "Simple black shoes"],
+    "signature_details": [],
+    "props": [],
+    "voice_direction": "TBD"
+  },
+  "continuity_rules": [
+    "Preserve the same facial structure, oval outline, and defined jaw across shots.",
+    "Preserve dark brown almond-shaped eyes, eyebrow shape, nose proportions, and mouth proportions.",
+    "Preserve light-medium beige warm-neutral skin tone while allowing physically plausible lighting variation.",
+    "Preserve natural black, slightly wavy two-block textured hairstyle and hairline.",
+    "Preserve realistic adult human anatomy and lean-athletic body proportions.",
+    "Preserve the approved scene wardrobe; no unapproved accessories, scars, facial hair, or permanent marks.",
+    "Expression and lighting may change but must not redefine facial identity.",
+    "China–Korea-inspired is a visual direction only; do not infer nationality, ethnicity, language, or biography."
+  ],
+  "reference_rights": {
+    "source_status": "ORIGINAL_DESIGN",
+    "rights_notes": "The master reference is an AI-generated original visual candidate created for this project. Human review and project usage-rights review are pending; do not mark as approved canonical art yet.",
+    "source_urls_or_ids": ["SIWAN-REF-001"]
+  },
+  "notes": "This revision records user-approved visual direction and a generated candidate reference sheet. Story role, genre, world, voice, exact height, and final visual approval remain TBD."
+}
