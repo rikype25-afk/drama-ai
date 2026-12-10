@@ -13,10 +13,14 @@
 
 ## Repository asset status
 
-The approved generated master reference is intended to be stored as `han-seo-yun-master-character-reference-v1.0.0.png` in this directory. The image binary has not yet been uploaded to the repository; do not treat the path as an existing asset until verified.
+The approved master reference image is present in this directory:
+`han-seo-yun-master-character-reference-v1.0.0.png`
+
+- File status: UPLOADED_AND_VERIFIED
+- File size: 2,268,308 bytes
+- Repository blob SHA: `37b1b88c4d8c39db0f9432229bea1392885efa12`
+- The image is a visual reference only; visual approval does not approve the complete narrative Character Bible or activate an identity lock.
 
 ## Continuity constraints
 
 Seo-yun is an investigative journalist, not a psychiatrist or hospital employee. Do not use a medical coat or medical uniform. Her exact height (167 cm shown on the generated poster), build, and voice remain unconfirmed.
-
-Visual approval does not approve the complete narrative Character Bible or activate an identity lock.
