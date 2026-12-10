@@ -1,0 +1,59 @@
+name: DRAMA-AI Episode Preflight — Local Runner
+
+on:
+  workflow_dispatch:
+    inputs:
+      asset_folder:
+        description: "Package folder under ~/drama-ai-assets (letters, numbers, _ and - only)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drama-ai-episode-preflight
+  cancel-in-progress: false
+
+jobs:
+  validate-package:
+    runs-on: [self-hosted, linux, x64, drama-ai]
+    timeout-minutes: 15
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+
+      - name: Validate package folder
+        id: package
+        env:
+          ASSET_FOLDER: ${{ inputs.asset_folder }}
+        run: |
+          if ! [[ "$ASSET_FOLDER" =~ ^[A-Za-z0-9_-]+$ ]]; then
+            echo "Invalid asset folder name."
+            exit 2
+          fi
+          PACKAGE="$HOME/drama-ai-assets/$ASSET_FOLDER"
+          for file in episode-manifest.json storyboard.json series-continuity.json; do
+            if [ ! -f "$PACKAGE/$file" ]; then
+              echo "Missing required package file: $PACKAGE/$file"
+              exit 2
+            fi
+          done
+          if [ ! -d "$PACKAGE/characters" ]; then
+            echo "Missing characters directory: $PACKAGE/characters"
+            exit 2
+          fi
+          echo "package=$PACKAGE" >> "$GITHUB_OUTPUT"
+
+      - name: Python syntax check
+        run: python3 -m py_compile scripts/validate_episode_package.py
+
+      - name: Run continuity and storyboard preflight
+        env:
+          PACKAGE: ${{ steps.package.outputs.package }}
+        run: |
+          python3 scripts/validate_episode_package.py \
+            --manifest "$PACKAGE/episode-manifest.json" \
+            --storyboard "$PACKAGE/storyboard.json" \
+            --continuity "$PACKAGE/series-continuity.json" \
+            --characters-dir "$PACKAGE/characters"
