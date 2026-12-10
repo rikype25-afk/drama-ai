@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rikypee.example/schemas/character-identity-lock.schema.json",
+  "title": "DRAMA-AI Character Identity Lock",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lock_schema_version", "lock_status", "character_id", "bible_version",
+    "identity_fingerprint_sha256", "locked_at", "approved_by", "approved_at",
+    "identity_payload", "change_policy"
+  ],
+  "properties": {
+    "lock_schema_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "lock_status": {"enum": ["ACTIVE", "REVOKED"]},
+    "character_id": {"type": "string", "pattern": "^CHAR-[A-Z0-9-]+$"},
+    "bible_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "identity_fingerprint_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "locked_at": {"type": "string", "format": "date-time"},
+    "approved_by": {"type": "string", "minLength": 1},
+    "approved_at": {"type": "string", "format": "date"},
+    "identity_payload": {"type": "object"},
+    "change_policy": {"type": "string", "minLength": 1}
+  }
+}
