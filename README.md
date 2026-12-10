@@ -42,3 +42,15 @@ The selected direction is multi-genre, Indonesian, photorealistic cinematic and 
 ## Script and storyboard system
 
 The reusable [script/storyboard workflow](docs/SCRIPT-STORYBOARD-SYSTEM.md), [episode script template](docs/templates/EPISODE-SCRIPT-TEMPLATE.md), [episode manifest schema](config/schemas/episode-manifest.schema.json), and [storyboard schema](config/schemas/storyboard.schema.json) define recurring-series continuity and human approval gates. Episodes pin exact approved character bible versions; continuity changes must be proposed and approved.
+
+## Series continuity engine
+
+The [continuity engine guide](docs/CONTINUITY-ENGINE.md) defines versioned series canon, character state and approval-controlled continuity deltas. The local [episode package validator](scripts/validate_episode_package.py) checks approved Character Bible pins, series revision, storyboard shot continuity and exact runtime before production.
+
+Run the validator on a compatible local machine with Python 3:
+
+```bash
+python scripts/validate_episode_package.py --manifest episode-manifest.json --storyboard storyboard.json --continuity series-continuity.json --characters-dir characters
+```
+
+The manual **DRAMA-AI Episode Preflight — Local Runner** workflow expects those three JSON files and a `characters/` directory inside `~/drama-ai-assets/<asset_folder>/`. The validator is metadata preflight only; visual identity still requires human review.
