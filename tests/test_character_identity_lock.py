@@ -73,7 +73,7 @@ class IdentityLockTests(unittest.TestCase):
         self.assertEqual(self.run_tool("--create").returncode, 0)
         result = self.run_tool("--create")
         self.assertEqual(result.returncode, 1)
-        self.assertIn("already exists", result.stderr)
+        self.assertIn("File exists", result.stderr)
 
 if __name__ == "__main__":
     unittest.main()
