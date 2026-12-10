@@ -66,3 +66,9 @@ python scripts/validate_scene_batch.py --batch scene-jobs/scene-jobs.json --pack
 ```
 
 The manual **DRAMA-AI Scene Batch Preflight — Local Runner** workflow runs the same checks on the self-hosted runner. This is package validation, not AI scene generation. No generative backend is installed or enabled in this branch yet.
+
+## Android production workspace
+
+The [Android Production Workspace guide](docs/ANDROID-PRODUCTION-WORKSPACE.md) explains how to create an episode package from an Android phone using **Actions → DRAMA-AI Android Workspace Builder**. The workflow creates a downloadable ZIP containing draft metadata and folders for script, characters, storyboard, continuity, scene jobs, assets and reviews.
+
+The [workspace generator](scripts/create_episode_workspace.py) is metadata-only. It does not generate AI images/video, invoke external APIs, or require a self-hosted GPU runner. All generated package statuses start as DRAFT/PENDING and must pass the existing approval and validation process.
