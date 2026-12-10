@@ -1,0 +1,74 @@
+name: DRAMA-AI Free AI Episode
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_idea:
+        description: "Ide cerita episode"
+        required: true
+        type: string
+      character_identity:
+        description: "Deskripsi identitas karakter utama yang wajib konsisten"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drama-ai-free-generation
+  cancel-in-progress: false
+
+jobs:
+  generate-and-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version
+
+      - name: Verify free-only configuration
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DRAMA_AI_FREE_PLAN_ACK: ${{ secrets.DRAMA_AI_FREE_PLAN_ACK }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || (echo "Missing CLOUDFLARE_ACCOUNT_ID"; exit 1)
+          test -n "$CLOUDFLARE_API_TOKEN" || (echo "Missing CLOUDFLARE_API_TOKEN"; exit 1)
+          test "$DRAMA_AI_FREE_PLAN_ACK" = "I_CONFIRM_CLOUDFLARE_FREE_PLAN" || (echo "Free-plan confirmation missing. Stop; no paid fallback."; exit 1)
+
+      - name: Generate story, reference-locked scene images and motion clips
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DRAMA_AI_FREE_PLAN_ACK: ${{ secrets.DRAMA_AI_FREE_PLAN_ACK }}
+        run: |
+          python scripts/generate_episode_assets.py \
+            --idea "${{ inputs.episode_idea }}" \
+            --character "${{ inputs.character_identity }}" \
+            --output-dir generated
+
+      - name: Render final vertical episode
+        run: |
+          python scripts/render_episode.py \
+            --input generated \
+            --output output/episode.mp4 \
+            --title "DRAMA-AI Episode" \
+            --min-duration 60 \
+            --max-duration 90
+          cp generated/episode.json output/episode.json
+          cp -r generated/images output/images
+
+      - name: Upload episode and source assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: drama-ai-free-episode-${{ github.run_number }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 7
