@@ -1,0 +1,24 @@
+name: DRAMA-AI Identity Lock Tests
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/character_identity_lock.py"
+      - "tests/test_character_identity_lock.py"
+      - ".github/workflows/identity-lock-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-identity-lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check Python syntax
+        run: python3 -m py_compile scripts/character_identity_lock.py tests/test_character_identity_lock.py
+      - name: Run identity lock tests
+        run: python3 -m unittest discover -s tests -p "test_character_identity_lock.py" -v
