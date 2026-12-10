@@ -1,0 +1,24 @@
+{
+  "studio_name": "RIKYPEE AI Drama Studio",
+  "version": "1.0.0",
+  "visual_style": "photorealistic_cinematic",
+  "production_mode": "full_ai",
+  "aspect_ratio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "episode_duration_seconds": {
+    "min": 60,
+    "max": 90
+  },
+  "container": "mp4",
+  "video_codec": "libx264",
+  "audio_codec": "aac",
+  "language": "id-ID",
+  "quality_control": {
+    "require_scene_video": true,
+    "require_duration_range": true,
+    "require_vertical_output": true,
+    "check_audio_sync": true
+  }
+}
