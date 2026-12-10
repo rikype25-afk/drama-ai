@@ -84,3 +84,15 @@ python3 scripts/validate_character_library.py --characters-dir assets/characters
 ```
 
 The manual **DRAMA-AI Character Library Preflight** workflow checks committed character metadata and reference files on a GitHub-hosted runner. It does not generate images or guarantee visual consistency. The Android workspace builder now includes a draft `CHAR-001/bible.json` scaffold and an empty references folder.
+
+## Visual consistency QC
+
+The [Visual Consistency QC guide](docs/VISUAL-CONSISTENCY-QC.md) defines the per-shot human review gate for face identity, hair, skin tone, proportions, wardrobe, props, anatomy, framing, lighting and shot-to-shot continuity. Start with [the QC report template](config/templates/visual-qc-report.example.json); validate the report and output checksums with [the Visual QC validator](scripts/validate_visual_qc.py).
+
+Run locally with Python 3:
+
+```bash
+python3 scripts/validate_visual_qc.py --report reviews/visual-qc-report.json --package-root . --manifest episode-manifest.json --storyboard storyboard.json
+```
+
+The manual **DRAMA-AI Visual QC Preflight** workflow runs this metadata and asset-integrity check on the self-hosted runner. It does not perform AI face matching or automated visual similarity. Human comparison against canonical references remains mandatory until a licensed local vision model is explicitly installed and tested.
