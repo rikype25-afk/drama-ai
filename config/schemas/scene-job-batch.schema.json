@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rikypee.example/schemas/scene-job-batch.schema.json",
+  "title": "DRAMA-AI Scene Job Batch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["episode_id", "batch_version", "status", "jobs"],
+  "properties": {
+    "episode_id": {"type": "string"},
+    "batch_version": {"type": "string"},
+    "status": {"enum": ["DRAFT", "READY", "RUNNING", "REVIEW", "COMPLETE", "BLOCKED"]},
+    "jobs": {"type": "array", "items": {"$ref": "scene-job.schema.json"}}
+  }
+}
