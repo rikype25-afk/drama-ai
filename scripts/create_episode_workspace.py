@@ -72,8 +72,16 @@ def main() -> int:
         "# Human review records\n\nRecord reviewer, date, decision, notes, and required revisions. "
         "Do not mark a scene APPROVED until identity and visual quality both pass review.\n", encoding="utf-8")
     (root / "characters/README.md").write_text(
-        "# Character Bible files\n\nAdd one approved Character Bible JSON per character. "
-        "Store canonical reference images under assets/references and record stable reference IDs.\n", encoding="utf-8")
+        "# Character Bible files\\n\\nStart with CHAR-001/bible.json as a DRAFT example. "
+        "Add canonical reference images under CHAR-001/references/ and record stable reference IDs. "
+        "Do not mark the bible APPROVED until the references and identity details have been reviewed.\\n", encoding="utf-8")
+    sample_bible = Path(__file__).resolve().parents[1] / "config/templates/character-bible.example.json"
+    character_folder = root / "characters/CHAR-001"
+    (character_folder / "references").mkdir(parents=True, exist_ok=True)
+    if sample_bible.is_file():
+        (character_folder / "bible.json").write_text(sample_bible.read_text(encoding="utf-8"), encoding="utf-8")
+    else:
+        raise FileNotFoundError(f"Character Bible template missing: {sample_bible}")
     (root / "WORKSPACE-README.md").write_text(
         "# DRAMA-AI Episode Workspace\n\nThis is a blank production scaffold, not an approved episode or generated media. "
         "All statuses start as DRAFT/PENDING. Complete the script, Character Bible pins, storyboard, continuity, "
