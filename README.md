@@ -114,3 +114,16 @@ python3 scripts/character_identity_lock.py --verify --bible assets/characters/CH
 ```
 
 The **DRAMA-AI Identity Lock Tests** workflow runs smoke tests on a GitHub-hosted runner. A lock is a tamper-evident integrity record, not a digital signature or automatic face-matching system. Changes require a newly approved Bible version and a new lock; existing version locks are never overwritten by the utility.
+
+## Character Creation Studio
+
+The [Character Creation Studio guide](docs/CHARACTER-CREATION-STUDIO.md) defines a structured, Android-friendly workflow for original character design. Start from [the creation brief schema](config/schemas/character-creation-brief.schema.json) and [blank brief template](config/templates/character-creation-brief.example.json). The package generator creates a draft brief, draft Character Bible, six reference-view folders, review notes and a checklist.
+
+Run locally with Python 3:
+
+\`\`\`bash
+python3 scripts/create_character_package.py --character-id CHAR-001 --name "TBD" --output character-package
+python3 scripts/validate_character_brief.py --brief character-package/character-creation-brief.json
+\`\`\`
+
+From Android, use **Actions → DRAMA-AI Character Creation Studio → Run workflow**, then download the \`drama-ai-character-package\` artifact. The workflow uses GitHub-hosted compute only for scaffolding and metadata tests. It does not generate character images or use AI APIs. Rights/provenance must be documented; UNKNOWN or permission-pending references cannot pass the APPROVED brief gate.
