@@ -1,48 +1,34 @@
 # DRAMA-AI
 
-**Free-only AI drama production**, orchestrated by GitHub Actions. Highest priority: consistent character identity across scenes.
+**Local-first AI drama production** with GitHub as the control plane and a user-owned self-hosted computer for local AI inference and rendering.
 
 ## Production profile
 | Setting | Value |
 |---|---|
 | Visual style | Photorealistic cinematic |
 | Priority | Character consistency |
-| Production | AI story + reference-guided scene images + FFmpeg motion |
 | Episode target | 60–90 seconds |
 | Output | 9:16 · 1080×1920 · 30 FPS · MP4/H.264 |
-| Cost policy | Free-only, no paid fallback |
+| AI inference | Local models; no external AI API in v2 |
+| Cost policy | No paid provider, paid fallback or auto-upgrade |
 
-## Implemented
-- [x] Free-only provider allow-list and no-paid-fallback policy
-- [x] Story/scene generation using Cloudflare Workers AI Free
-- [x] Character reference portrait + img2img scene generation
-- [x] FFmpeg pan/zoom motion clips and final vertical episode render
-- [x] Manual GitHub Actions workflow and artifact upload
-- [ ] Verified Indonesian TTS
-- [ ] Generative AI video and lip-sync
+## v2 branch status
+This branch adds the local-runner architecture, configuration, preflight diagnostics and a manual self-hosted FFmpeg assembly workflow.
 
-**Important:** the GitHub-only pipeline animates generated still images with FFmpeg. It does not create true AI video motion or lip-sync. No automatic Indonesian TTS API is enabled. Reference-guided img2img improves identity consistency but cannot guarantee identical faces. Human review remains required.
+**Important:** local AI story/image/video/TTS/lip-sync models are not installed or hardware-verified yet. The current workflow assembles pre-generated scene clips from the self-hosted computer. Do not interpret the presence of the workflow as proof that full AI generation is ready.
 
-## Free API policy
-Selected provider: Cloudflare Workers AI **Workers Free plan only**.
-- Text: `@cf/zai-org/glm-4.7-flash`
-- Image: `@cf/runwayml/stable-diffusion-v1-5-img2img`
-- Daily free allocation: 10,000 Neurons.
-- If quota is exhausted or the API denies a request, the workflow stops. It never switches providers or asks to upgrade.
-- Keep the Cloudflare account on Workers Free. The GitHub acknowledgement secret is a safety gate, not a billing-plan detector.
+## Start here
+1. Read [docs/LOCAL-AI-ARCHITECTURE.md](docs/LOCAL-AI-ARCHITECTURE.md).
+2. Prepare a Linux x64 computer and register a GitHub self-hosted runner with labels `self-hosted`, `linux`, `x64`, `drama-ai`.
+3. Install Python 3 and FFmpeg.
+4. Run `python scripts/check_local_runner.py` on that computer.
+5. Put scene clips in `~/drama-ai-assets/<asset_folder>/`; use `scene-01.mp4`, `scene-02.mp4`, etc. Combined duration must be 60–90 seconds.
+6. Run **Actions → DRAMA-AI Local AI Runner — Render**.
 
-## Required GitHub Actions Secrets
-- `CLOUDFLARE_ACCOUNT_ID`
-- `CLOUDFLARE_API_TOKEN` (Workers AI Read/Write only)
-- `DRAMA_AI_FREE_PLAN_ACK` = `I_CONFIRM_CLOUDFLARE_FREE_PLAN`
+## Branches
+- `ai-drama-studio-v2.0-local`: local-first architecture (this branch).
+- `ai-drama-studio-v1.0`: previous Cloudflare Workers AI Free implementation, preserved unchanged.
+- `main`: preserved unchanged.
 
-## Run
-1. Confirm the Cloudflare account is on Workers Free.
-2. Add the three secrets under **Settings → Secrets and variables → Actions**.
-3. Open **Actions → DRAMA-AI Free AI Episode → Run workflow**.
-4. Enter an episode idea and the main character's identity description.
-5. Download the generated MP4 and source assets artifact.
-
-Details: [docs/FREE-API-STRATEGY.md](docs/FREE-API-STRATEGY.md) · [docs/AI-PIPELINE.md](docs/AI-PIPELINE.md)
-
-The legacy editor is preserved in `src/editor.py` and `render.yml` on this branch.
+## No-API and cost boundaries
+Local inference avoids external AI API calls, but requires a capable computer, storage, electricity and model downloads. GitHub Actions hosted runners are not used for local model inference. GitHub quotas and artifact limits still apply. Model licenses and hardware compatibility must be verified before installation.
