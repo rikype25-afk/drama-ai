@@ -1,0 +1,18 @@
+{
+  "series_id": "SERIES-001",
+  "episode_id": "EP-001",
+  "base_revision": "1.0.0",
+  "status": "PENDING",
+  "changes": [
+    {
+      "change_id": "DELTA-001",
+      "entity_type": "CHARACTER",
+      "entity_id": "CHAR-001",
+      "field": "state.physical_condition",
+      "before": "Tidak terluka",
+      "after": "Luka ringan di lengan kiri",
+      "reason": "Terjadi dalam adegan yang tertulis pada episode ini.",
+      "approval": "PENDING"
+    }
+  ]
+}
