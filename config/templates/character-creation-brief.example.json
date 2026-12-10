@@ -1,0 +1,12 @@
+{
+  "character_id": "CHAR-001",
+  "brief_version": "0.1.0",
+  "status": "DRAFT",
+  "character_name": "TBD",
+  "creative_direction": {"genre": "TBD", "world": "TBD", "visual_style": "TBD", "palette": []},
+  "story_role": {"role": "TBD", "age_presentation": "TBD", "personality": [], "motivation": "TBD", "conflict": "TBD", "relationships": []},
+  "visual_design": {"silhouette": "TBD", "face": "TBD", "skin_tone": "TBD", "hair": "TBD", "body": "TBD", "wardrobe": [], "signature_details": [], "props": [], "voice_direction": "TBD"},
+  "continuity_rules": ["TBD — replace with a concrete invariant before review."],
+  "reference_rights": {"source_status": "UNKNOWN", "rights_notes": "TBD — identify ownership, license, or permission status.", "source_urls_or_ids": []},
+  "notes": "Blank authoring template. No character traits or rights status have been assumed."
+}
