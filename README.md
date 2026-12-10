@@ -1,45 +1,48 @@
-# RIKYPEE AI Drama Studio
+# DRAMA-AI
 
-Repository ini dialihkan dari **RIKYPEE Auto Random Video Editor** menjadi fondasi produksi **drama AI realistis**.
+**Free-first AI drama production**, orchestrated by GitHub Actions. Priority: consistent character identity across scenes.
 
-## Konfigurasi studio
-
-| Parameter | Target |
+## Production profile
+| Setting | Value |
 |---|---|
-| Visual | Photorealistic cinematic |
-| Metode | Full-AI pipeline |
-| Durasi episode | 60–90 detik |
-| Format | Vertical 9:16 |
-| Resolusi | 1080 × 1920 |
-| Frame rate | 30 FPS |
-| Output | MP4 / H.264 |
-| Bahasa utama | Indonesia |
-| Orkestrasi | GitHub Actions |
+| Visual style | Photorealistic cinematic |
+| Priority | Character consistency |
+| Production | AI story + reference-guided scene images + FFmpeg motion |
+| Episode target | 60–90 seconds |
+| Output | 9:16 · 1080×1920 · 30 FPS · MP4/H.264 |
+| Cost policy | Free-only, no paid fallback |
 
-## Status implementasi
+## Implemented
+- [x] Free-only provider allow-list and no-paid-fallback policy
+- [x] Story/scene generation using Cloudflare Workers AI Free model
+- [x] Character reference image + img2img scene generation
+- [x] FFmpeg image pan/zoom clips and final vertical episode render
+- [x] GitHub Actions manual workflow
+- [x] Render validation and artifact upload
+- [ ] Verified Indonesian TTS
+- [ ] Generative AI video and lip-sync
 
-- [x] Konfigurasi studio v1.0
-- [x] Workflow GitHub Actions untuk produksi/render episode
-- [x] Renderer FFmpeg 9:16 dengan validasi durasi
-- [x] Dukungan voice track, musik, dan subtitle sidecar
-- [ ] Story/script generation provider
-- [ ] Character reference & image generation provider
-- [ ] AI video generation provider
-- [ ] Voice generation dan lip-sync provider
-- [ ] Automated visual continuity review
+**Important:** the current GitHub-only pipeline animates generated still images with FFmpeg. It does not create true AI video motion or lip-sync. No free Indonesian TTS API has been approved. Generated scene images use the same reference portrait to improve identity consistency, but exact face continuity is not guaranteed.
 
-**Catatan:** GitHub Actions adalah orkestrator dan mesin rendering, bukan model generatif. Full-AI generation membutuhkan API provider eksternal dan GitHub Secrets. Belum ada provider atau layanan berbayar yang diaktifkan.
+## Free API policy
+Selected provider: Cloudflare Workers AI **Workers Free plan only**.
+- Text: `@cf/zai-org/glm-4.7-flash`
+- Image: `@cf/runwayml/stable-diffusion-v1-5-img2img`
+- Daily free allocation: 10,000 Neurons.
+- If quota is exhausted or the API denies a request, the workflow stops. It never switches providers or asks to upgrade.
+- Keep the Cloudflare account on Workers Free. The GitHub secret acknowledgement is a safety gate, not a billing-plan detector.
 
-## Menjalankan render
+See [docs/FREE-API-STRATEGY.md](docs/FREE-API-STRATEGY.md) and [docs/AI-PIPELINE.md](docs/AI-PIPELINE.md).
 
-1. Buat GitHub Release pada repository ini.
-2. Lampirkan aset episode: `scene-01.mp4`, `scene-02.mp4`, dan seterusnya. Urutan mengikuti nama file.
-3. Opsional: lampirkan `voice.wav`, `music.mp3`, dan `subtitles.srt`.
-4. Buka **Actions → RIKYPEE AI Drama Production → Run workflow**.
-5. Masukkan tag Release, judul episode, durasi minimum 60 dan maksimum 90 detik.
-6. Unduh artifact MP4 setelah workflow berhasil.
+## Required GitHub Actions Secrets
+- `CLOUDFLARE_ACCOUNT_ID`
+- `CLOUDFLARE_API_TOKEN` (Workers AI Read/Write only)
+- `DRAMA_AI_FREE_PLAN_ACK` = `I_CONFIRM_CLOUDFLARE_FREE_PLAN`
 
-Detail pipeline: [docs/AI-PIPELINE.md](docs/AI-PIPELINE.md).
+## Run
+1. Add the three secrets after confirming Cloudflare Workers Free plan.
+2. Open Actions → **DRAMA-AI Free AI Episode** → Run workflow.
+3. Enter story idea and character identity description.
+4. Download the generated MP4 and source assets artifact.
 
-## Legacy
-Mesin Auto Random Video Editor lama masih disimpan di `src/editor.py` dan workflow `render.yml` pada branch ini sebagai arsip kompatibilitas. Branch `main` tidak diubah.
+The legacy editor is preserved in `src/editor.py` and `render.yml` on this branch.
