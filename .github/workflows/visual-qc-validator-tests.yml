@@ -1,0 +1,32 @@
+name: DRAMA-AI Visual QC Validator Tests
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/validate_visual_qc.py"
+      - "tests/test_visual_qc.py"
+      - "config/schemas/visual-qc-report.schema.json"
+      - ".github/workflows/visual-qc-validator-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-validator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Python syntax
+        run: python3 -m py_compile scripts/validate_visual_qc.py tests/test_visual_qc.py
+
+      - name: Validate JSON files
+        run: |
+          python3 -m json.tool config/schemas/visual-qc-report.schema.json >/dev/null
+          python3 -m json.tool config/templates/visual-qc-report.example.json >/dev/null
+
+      - name: Run validator smoke tests
+        run: python3 -m unittest discover -s tests -p "test_visual_qc.py" -v
