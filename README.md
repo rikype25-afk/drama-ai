@@ -1,79 +1,45 @@
-# RIKYPEE Auto Random Video Editor
+# RIKYPEE AI Drama Studio
 
-Editor otomatis berbasis Python + FFmpeg untuk menyusun video panjang menjadi montage acak yang dibisukan.
+Repository ini dialihkan dari **RIKYPEE Auto Random Video Editor** menjadi fondasi produksi **drama AI realistis**.
 
-## Konfigurasi default
+## Konfigurasi studio
 
-| Parameter | Nilai |
-|---|---:|
-| Durasi setiap klip | 3 detik |
-| Durasi hasil | 30 menit |
-| Jumlah klip | 600 |
-| Resolusi | 1920 × 1080 (1080p) |
+| Parameter | Target |
+|---|---|
+| Visual | Photorealistic cinematic |
+| Metode | Full-AI pipeline |
+| Durasi episode | 60–90 detik |
+| Format | Vertical 9:16 |
+| Resolusi | 1080 × 1920 |
 | Frame rate | 30 FPS |
-| Audio | Mute / tanpa audio |
-| Pengacakan | Seimbang antar-sumber |
+| Output | MP4 / H.264 |
+| Bahasa utama | Indonesia |
+| Orkestrasi | GitHub Actions |
 
-## Cara kerja
+## Status implementasi
 
-1. Setiap video sumber dinormalisasi ke 1080p, 30 FPS, H.264, dan tanpa audio.
-2. Video dipecah menjadi segmen berdurasi 3 detik.
-3. Segmen yang tidak utuh di bagian akhir sumber dibuang.
-4. Sistem mengambil 600 klip dengan pola round-robin acak agar sumber video lebih merata.
-5. FFmpeg menggabungkan klip menjadi satu MP4 berdurasi target 30 menit.
-6. Laporan proses dibuat di `output/render-report.json`.
+- [x] Konfigurasi studio v1.0
+- [x] Workflow GitHub Actions untuk produksi/render episode
+- [x] Renderer FFmpeg 9:16 dengan validasi durasi
+- [x] Dukungan voice track, musik, dan subtitle sidecar
+- [ ] Story/script generation provider
+- [ ] Character reference & image generation provider
+- [ ] AI video generation provider
+- [ ] Voice generation dan lip-sync provider
+- [ ] Automated visual continuity review
 
-## Menjalankan melalui GitHub Actions
+**Catatan:** GitHub Actions adalah orkestrator dan mesin rendering, bukan model generatif. Full-AI generation membutuhkan API provider eksternal dan GitHub Secrets. Belum ada provider atau layanan berbayar yang diaktifkan.
 
-Workflow: **Actions → Render Random Montage → Run workflow**.
+## Menjalankan render
 
-### 1. Siapkan video sumber
+1. Buat GitHub Release pada repository ini.
+2. Lampirkan aset episode: `scene-01.mp4`, `scene-02.mp4`, dan seterusnya. Urutan mengikuti nama file.
+3. Opsional: lampirkan `voice.wav`, `music.mp3`, dan `subtitles.srt`.
+4. Buka **Actions → RIKYPEE AI Drama Production → Run workflow**.
+5. Masukkan tag Release, judul episode, durasi minimum 60 dan maksimum 90 detik.
+6. Unduh artifact MP4 setelah workflow berhasil.
 
-- Buat GitHub Release pada repository ini.
-- Beri tag, misalnya `source-v1`.
-- Lampirkan file video sebagai Release assets: MP4, MOV, MKV, AVI, WEBM, atau M4V.
-- Untuk mode satu video, lampirkan satu file. Untuk mode banyak video, lampirkan beberapa file sekaligus.
-- Jangan memasukkan video sumber ke Git commit.
+Detail pipeline: [docs/AI-PIPELINE.md](docs/AI-PIPELINE.md).
 
-### 2. Jalankan render
-
-1. Buka tab **Actions**.
-2. Pilih **Render Random Montage**.
-3. Tekan **Run workflow**.
-4. Isi `release_tag` sesuai tag Release, misalnya `source-v1`.
-5. `shuffle_seed` boleh dikosongkan. Isi angka jika ingin pengacakan yang dapat diulang.
-6. Jalankan workflow dan tunggu sampai selesai.
-
-### 3. Ambil hasil
-
-Jika workflow berhasil, buka ringkasan run dan unduh artifact bernama `rikypee-random-montage`. Di dalamnya terdapat MP4 dan laporan JSON.
-
-## Menjalankan secara lokal
-
-Persyaratan: Python 3.10+ serta FFmpeg dan FFprobe yang tersedia di PATH.
-
-Letakkan video di folder `input/`, lalu jalankan:
-
-```bash
-python src/editor.py
-```
-
-Opsi seed:
-
-```bash
-python src/editor.py --seed 12345
-```
-
-## Catatan penting
-
-- GitHub Actions memakai runner sementara yang disediakan GitHub. Ini bukan VPS atau penyimpanan cloud pihak ketiga, tetapi proses render tetap berjalan pada komputer runner GitHub, bukan langsung di HP.
-- Batas waktu job dikonfigurasi 6 jam. Kuota Actions, kapasitas disk, batas ukuran artifact, dan retensi tetap mengikuti kebijakan serta paket akun GitHub.
-- File video besar dapat membuat hasil MP4 terlalu besar untuk artifact. Periksa batas artifact GitHub sebelum render sumber berukuran besar.
-- Video sumber harus memiliki total materi yang cukup untuk menghasilkan 600 segmen utuh. Jika tidak cukup, proses akan berhenti dengan pesan error.
-- Render pertama belum dianggap tervalidasi sampai workflow dijalankan dengan video uji dan hasilnya diperiksa.
-
-## Struktur proyek
-
-- `src/editor.py` — mesin pemrosesan video.
-- `.github/workflows/render.yml` — workflow render manual.
-- `.gitignore` — mengecualikan input, file sementara, dan output dari Git.
+## Legacy
+Mesin Auto Random Video Editor lama masih disimpan di `src/editor.py` dan workflow `render.yml` pada branch ini sebagai arsip kompatibilitas. Branch `main` tidak diubah.
